@@ -166,7 +166,7 @@ export const AdminMembersPage = () => {
                 return;
             }
 
-            await navigator.clipboard.writeText(phones.join('\\n'));
+            await navigator.clipboard.writeText(phones.join('\n'));
             toast.success(`¡${phones.length} números de jugadores activos copiados!`);
         } catch {
             toast.error('No se pudieron cargar o copiar los celulares de los activos');
