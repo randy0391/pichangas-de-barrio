@@ -142,6 +142,37 @@ export const AdminMembersPage = () => {
         }
     };
 
+    // Copiar únicamente los celulares de los jugadores activos.
+    const copyActivePhones = async () => {
+        try {
+            const { data: allMembers = [] } = await fetchAllMembers();
+            let activeMembers = allMembers.filter(m => m.status === 'active');
+
+            if (searchQuery.trim()) {
+                const q = searchQuery.toLowerCase().trim();
+                activeMembers = activeMembers.filter(m => {
+                    const fullName = `${m.nombres || ''} ${m.apellido_paterno || ''} ${m.apellido_materno || ''} ${m.name || ''}`.toLowerCase();
+                    return fullName.includes(q) || (m.phone || '').toLowerCase().includes(q) ||
+                        (m.dni || '').toLowerCase().includes(q) || (m.nickname || '').toLowerCase().includes(q);
+                });
+            }
+
+            const phones = activeMembers
+                .map(m => (m.phone || '').trim())
+                .filter(phone => phone.length >= 6);
+
+            if (!phones.length) {
+                toast.info('No se encontraron celulares de jugadores activos');
+                return;
+            }
+
+            await navigator.clipboard.writeText(phones.join('\\n'));
+            toast.success(`¡${phones.length} números de jugadores activos copiados!`);
+        } catch {
+            toast.error('No se pudieron cargar o copiar los celulares de los activos');
+        }
+    };
+
     // Copiar lista completa de teléfonos usando allMembers (los 150+ miembros)
     const copyContactsList = async () => {
         try {
@@ -206,6 +237,14 @@ export const AdminMembersPage = () => {
                     </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
+                    <Button
+                        onClick={copyActivePhones}
+                        disabled={isFetchingAllMembers}
+                        variant="outline"
+                        className="h-12 px-4 rounded-xl border-emerald-500/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 font-bold text-xs uppercase tracking-wider flex items-center gap-2"
+                    >
+                        <Phone size={16} /> Copiar celulares activos
+                    </Button>
                     {filterTab === 'inactivos' && (
                         <Button
                             onClick={copyInactivePhones}
