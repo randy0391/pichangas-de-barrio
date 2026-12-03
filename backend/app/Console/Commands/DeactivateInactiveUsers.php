@@ -22,8 +22,9 @@ class DeactivateInactiveUsers extends Command
             return self::FAILURE;
         }
 
-        $cutoff = Carbon::now()->subDays(30);
-        $today = Carbon::today();
+        $cutoff = Carbon::now('UTC')->subDays(30);
+        // Convocatoria dates are interpreted in Peru, not the server's UTC date.
+        $today = Carbon::today('America/Lima');
 
         $candidates = User::query()
             ->where('role', 'member')
