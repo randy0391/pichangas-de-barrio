@@ -3,16 +3,29 @@ import api from '@/lib/axios';
 import { toast } from 'sonner';
 import { Convocatoria, PaginatedResponse, RecurringSchedule } from '@/types';
 
-export const useConvocatorias = (page = 1, perPage = 100) => {
+export const useConvocatorias = (
+  page = 1,
+  perPage = 100,
+  options: { upcoming?: boolean; summary?: boolean } = {}
+) => {
+  const upcoming = options.upcoming ?? false;
+  const summary = options.summary ?? false;
+
   return useQuery({
-    queryKey: ['convocatorias', page, perPage],
+    queryKey: ['convocatorias', page, perPage, upcoming, summary],
     queryFn: async () => {
       try {
-        const { data } = await api.get<PaginatedResponse<Convocatoria>>(`/convocatorias?page=${page}&per_page=${perPage}`);
+        const params = new URLSearchParams({
+          page: String(page),
+          per_page: String(perPage),
+          ...(upcoming ? { upcoming: 'true' } : {}),
+          ...(summary ? { summary: 'true' } : {}),
+        });
+        const { data } = await api.get<PaginatedResponse<Convocatoria>>(`/convocatorias?${params.toString()}`);
         
         // If server paginated with a smaller limit (e.g. 12 items per page) and there are multiple pages:
         // Automatically fetch remaining pages so the player/admin sees ALL matches without any missing!
-        if (data?.meta?.last_page && data.meta.last_page > 1 && page === 1) {
+        if (!summary && data?.meta?.last_page && data.meta.last_page > 1 && page === 1) {
           const promises = [];
           for (let p = 2; p <= data.meta.last_page; p++) {
             promises.push(
