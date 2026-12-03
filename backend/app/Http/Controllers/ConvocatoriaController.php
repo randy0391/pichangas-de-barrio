@@ -12,7 +12,18 @@ class ConvocatoriaController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Convocatoria::with(['creator', 'confirmaciones.user'])->withCount([
+        $query = Convocatoria::query()->with('creator');
+
+        // The public listing needs only the authenticated user's confirmation.
+        // Admin screens keep the full participant relation by default.
+        if ($request->boolean('summary')) {
+            $userId = $request->user()?->id;
+            $query->with(['confirmaciones' => fn ($q) => $q->where('user_id', $userId)]);
+        } else {
+            $query->with('confirmaciones.user');
+        }
+
+        $query->withCount([
                 'confirmaciones as confirmed_count' => fn ($q) => $q->where('status', 'confirmado'),
                 'confirmaciones as porteros_count_agg' => fn ($q) => $q->where('status', 'confirmado')->where('match_role', 'portero'),
                 'confirmaciones as jugadores_count_agg' => fn ($q) => $q->where('status', 'confirmado')->where('match_role', '!=', 'portero'),
@@ -21,7 +32,7 @@ class ConvocatoriaController extends Controller
                 'confirmaciones as has_teams_agg' => fn ($q) => $q->whereNotNull('team_number'),
             ]);
         if ($request->query('upcoming') === 'true') {
-            $query->where('match_date', '>=', now()->toDateString());
+            $query->whereDate('match_date', '>=', \Carbon\Carbon::today('America/Lima')->toDateString());
         }
         $query->orderBy('match_date', 'asc')->orderBy('match_time', 'asc');
         $perPage = (int) $request->query('per_page', 100);
