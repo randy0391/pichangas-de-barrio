@@ -35,7 +35,7 @@ class ConvocatoriaController extends Controller
         // count subqueries for every convocatoria in the page.
         $ids = $paginator->getCollection()->pluck('id');
         if ($ids->isNotEmpty()) {
-            $counts = \\Illuminate\\Support\\Facades\\DB::table('confirmaciones')
+            $counts = \Illuminate\Support\Facades\DB::table('confirmaciones')
                 ->whereIn('convocatoria_id', $ids)
                 ->groupBy('convocatoria_id')
                 ->selectRaw("convocatoria_id,
