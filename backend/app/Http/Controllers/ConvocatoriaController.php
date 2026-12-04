@@ -23,20 +23,40 @@ class ConvocatoriaController extends Controller
             $query->with('confirmaciones.user');
         }
 
-        $query->withCount([
-                'confirmaciones as confirmed_count' => fn ($q) => $q->where('status', 'confirmado'),
-                'confirmaciones as porteros_count_agg' => fn ($q) => $q->where('status', 'confirmado')->where('match_role', 'portero'),
-                'confirmaciones as jugadores_count_agg' => fn ($q) => $q->where('status', 'confirmado')->where('match_role', '!=', 'portero'),
-                'confirmaciones as rejected_count_agg' => fn ($q) => $q->where('status', 'rechazado'),
-                'confirmaciones as pending_count_agg' => fn ($q) => $q->where('status', 'pendiente'),
-                'confirmaciones as has_teams_agg' => fn ($q) => $q->whereNotNull('team_number'),
-            ]);
+        // Keep date filtering opt-in; the player list applies its own local-date filters.
         if ($request->query('upcoming') === 'true') {
             $query->whereDate('match_date', '>=', \Carbon\Carbon::today('America/Lima')->toDateString());
         }
         $query->orderBy('match_date', 'asc')->orderBy('match_time', 'asc');
-        $perPage = (int) $request->query('per_page', 100);
-        return ConvocatoriaResource::collection($query->paginate($perPage));
+        $perPage = max(1, min(100, (int) $request->query('per_page', 100)));
+        $paginator = $query->paginate($perPage);
+
+        // Calculate all listing counters in one grouped query, avoiding six correlated
+        // count subqueries for every convocatoria in the page.
+        $ids = $paginator->getCollection()->pluck('id');
+        if ($ids->isNotEmpty()) {
+            $counts = \\Illuminate\\Support\\Facades\\DB::table('confirmaciones')
+                ->whereIn('convocatoria_id', $ids)
+                ->groupBy('convocatoria_id')
+                ->selectRaw("convocatoria_id,
+                    SUM(CASE WHEN status = 'confirmado' THEN 1 ELSE 0 END) AS confirmed_count,
+                    SUM(CASE WHEN status = 'confirmado' AND match_role = 'portero' THEN 1 ELSE 0 END) AS porteros_count_agg,
+                    SUM(CASE WHEN status = 'confirmado' AND match_role <> 'portero' THEN 1 ELSE 0 END) AS jugadores_count_agg,
+                    SUM(CASE WHEN status = 'rechazado' THEN 1 ELSE 0 END) AS rejected_count_agg,
+                    SUM(CASE WHEN status = 'pendiente' THEN 1 ELSE 0 END) AS pending_count_agg,
+                    SUM(CASE WHEN team_number IS NOT NULL THEN 1 ELSE 0 END) AS has_teams_agg")
+                ->get()
+                ->keyBy('convocatoria_id');
+
+            $paginator->getCollection()->each(function ($convocatoria) use ($counts) {
+                $row = $counts->get($convocatoria->id);
+                foreach (['confirmed_count', 'porteros_count_agg', 'jugadores_count_agg', 'rejected_count_agg', 'pending_count_agg', 'has_teams_agg'] as $key) {
+                    $convocatoria->setAttribute($key, $row ? (int) $row->{$key} : 0);
+                }
+            });
+        }
+
+        return ConvocatoriaResource::collection($paginator);
     }
 
     public function show($id)
