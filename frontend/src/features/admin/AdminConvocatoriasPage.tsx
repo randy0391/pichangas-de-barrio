@@ -406,7 +406,7 @@ const TeamsList = ({ convocatoriaId }: { convocatoriaId: number }) => {
 
 export const AdminConvocatoriasPage = () => {
     const [page, setPage] = useState(1);
-    const { data: response, isLoading } = useConvocatorias(page, 100);
+    const { data: response, isLoading, isError, refetch } = useConvocatorias(page, 30, { summary: true });
     const { mutate: crear, isPending: isCreating } = useCreateConvocatoria();
     const { mutate: eliminar } = useDeleteConvocatoria();
     const { mutate: sortear, isPending: isSorting } = useSortearEquipos();
@@ -587,6 +587,16 @@ export const AdminConvocatoriasPage = () => {
     };
 
     if (isLoading) return <div className="py-20 flex justify-center"><FootballSpinner /></div>;
+
+    if (isError && !response) {
+        return (
+            <div className="pdb-premium-page pdb-premium-page--admin-matches py-16 text-center space-y-4">
+                <h2 className="text-xl font-black text-white">No se pudieron cargar las convocatorias</h2>
+                <p className="text-sm text-slate-400">El servidor tardó demasiado en responder. Puedes intentarlo nuevamente.</p>
+                <Button onClick={() => refetch()} className="bg-lime-400 text-slate-950 font-bold">Reintentar carga</Button>
+            </div>
+        );
+    }
 
     return (
         <div className="pdb-premium-page pdb-premium-page--admin-matches space-y-8">
