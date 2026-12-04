@@ -69,7 +69,10 @@ class ConvocatoriaResource extends JsonResource
             : ($confirmacionesLoaded
                 ? $this->confirmaciones->contains(fn ($item) => $item->team_number !== null)
                 : $this->confirmaciones()->whereNotNull('team_number')->exists());
-        $drawMetadata = $this->draw_metadata ?: \Illuminate\Support\Facades\Cache::get("convocatoria_{$this->id}_draw_meta");
+        // Avoid a cache-store query for every listed convocatoria without teams.
+        $drawMetadata = $this->draw_metadata ?: ($hasTeams
+            ? \Illuminate\Support\Facades\Cache::get("convocatoria_{$this->id}_draw_meta")
+            : null);
         if (!$drawMetadata && $numTeams > 2 && $hasTeams) {
             $drawMetadata = [
                 'first_match' => [
