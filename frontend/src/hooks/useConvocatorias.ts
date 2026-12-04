@@ -13,6 +13,10 @@ export const useConvocatorias = (
 
   return useQuery({
     queryKey: ['convocatorias', page, perPage, upcoming, summary],
+    staleTime: 1000 * 30,
+    gcTime: 1000 * 60 * 5,
+    refetchOnWindowFocus: false,
+    retry: 1,
     queryFn: async () => {
       try {
         const params = new URLSearchParams({
