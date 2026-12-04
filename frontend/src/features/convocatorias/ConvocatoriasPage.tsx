@@ -193,9 +193,9 @@ export const ConvocatoriasPage = () => {
 
         return (
             <motion.div 
-                initial={{ opacity: 0, y: 15 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.04 }}
+                transition={{ duration: 0.12 }}
                 key={c.id} 
                 className={`group bg-slate-900/90 border border-slate-800 ${cardBorderClass} rounded-3xl p-5 sm:p-6 transition-all duration-300 hover:shadow-xl relative overflow-hidden flex flex-col md:flex-row items-stretch md:items-center gap-5`}
             >
