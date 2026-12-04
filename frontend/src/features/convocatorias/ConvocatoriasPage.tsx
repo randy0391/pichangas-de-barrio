@@ -42,7 +42,7 @@ const formatDayLabel = (date: Date) => {
 
 export const ConvocatoriasPage = () => {
     const [page] = useState(1);
-    const { data: response, isLoading, isError, refetch } = useConvocatorias(page, 100);
+    const { data: response, isLoading, isError, refetch } = useConvocatorias(page, 100, { upcoming: true, summary: true });
 
     // Filters
     const [periodFilter, setPeriodFilter] = useState<'todos' | 'esta_semana' | 'proxima_semana' | 'futuro'>('todos');
