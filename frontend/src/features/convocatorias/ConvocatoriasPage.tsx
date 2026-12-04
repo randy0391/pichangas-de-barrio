@@ -42,7 +42,7 @@ const formatDayLabel = (date: Date) => {
 
 export const ConvocatoriasPage = () => {
     const [page] = useState(1);
-    const { data: response, isLoading } = useConvocatorias(page, 100);
+    const { data: response, isLoading, isError, refetch } = useConvocatorias(page, 100);
 
     // Filters
     const [periodFilter, setPeriodFilter] = useState<'todos' | 'esta_semana' | 'proxima_semana' | 'futuro'>('todos');
@@ -139,6 +139,21 @@ export const ConvocatoriasPage = () => {
         return (
             <div className="py-24 flex justify-center">
                 <FootballSpinner />
+            </div>
+        );
+    }
+
+    if (isError) {
+        return (
+            <div className="text-center py-20 bg-slate-900/50 rounded-3xl border border-rose-500/30 space-y-4">
+                <Swords size={48} className="mx-auto text-rose-400" />
+                <div>
+                    <h2 className="text-xl font-bold text-white">No se pudieron cargar las convocatorias</h2>
+                    <p className="text-slate-400 text-sm mt-2">Hay un problema de conexión con el servidor. Intenta nuevamente en unos segundos.</p>
+                </div>
+                <Button onClick={() => refetch()} variant="outline" className="border-slate-700 text-slate-300 hover:bg-slate-800">
+                    Reintentar
+                </Button>
             </div>
         );
     }
