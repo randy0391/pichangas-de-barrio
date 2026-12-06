@@ -227,7 +227,7 @@ export const AdminMembersPage = () => {
     return (
         <div className="pdb-premium-page pdb-premium-page--members space-y-8">
             {/* Header */}
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div className="pdb-admin-members-header flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div>
                     <h1 className="text-3xl font-black text-slate-900 dark:text-white uppercase tracking-tight flex items-center gap-3">
                         Directorio de Miembros
@@ -273,7 +273,7 @@ export const AdminMembersPage = () => {
             </div>
 
             {/* Tarjetas de Resumen (KPIs) */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div className="pdb-admin-members-summary grid grid-cols-2 sm:grid-cols-4 gap-4">
                 <div className="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-md">
                     <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Plantilla</p>
                     <p className="text-2xl font-black text-slate-900 dark:text-white mt-1">{stats.total}</p>
@@ -300,7 +300,7 @@ export const AdminMembersPage = () => {
             </div>
 
             {/* Barra de Filtros y Búsqueda */}
-            <div className="bg-white dark:bg-slate-900 p-4 md:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
+            <div className="pdb-admin-members-filters bg-white dark:bg-slate-900 p-4 md:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
                 <div className="flex flex-col lg:flex-row gap-4 justify-between items-stretch lg:items-center">
                     {/* Tabs de Filtro con Conteos Reales */}
                     <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 dark:bg-slate-950 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800">
@@ -409,7 +409,7 @@ export const AdminMembersPage = () => {
             </div>
 
             {/* Tabla Rediseñada de Jugadores */}
-            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden">
+            <div className="pdb-admin-members-table bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
