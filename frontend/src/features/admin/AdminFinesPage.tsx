@@ -171,7 +171,7 @@ export const AdminFinesPage = () => {
     return (
         <div className="pdb-premium-page pdb-premium-page--admin-fines space-y-8">
             {/* Header */}
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div className="pdb-admin-fines-header flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div>
                     <h1 className="text-3xl font-black text-slate-900 dark:text-white uppercase tracking-tight">
                         Gestión de Multas
@@ -191,7 +191,7 @@ export const AdminFinesPage = () => {
             </div>
 
             {/* Tarjetas de Resumen (KPIs) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="pdb-admin-fines-summary grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {/* Deuda Pendiente */}
                 <div className="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-red-200 dark:border-red-900/30 shadow-lg flex items-center gap-4">
                     <div className="w-12 h-12 rounded-2xl bg-red-500/10 text-red-500 flex items-center justify-center shrink-0">
@@ -242,7 +242,7 @@ export const AdminFinesPage = () => {
             </div>
 
             {/* Barra de Filtros y Búsqueda */}
-            <div className="bg-white dark:bg-slate-900 p-4 md:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
+            <div className="pdb-admin-fines-filters bg-white dark:bg-slate-900 p-4 md:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
                 <div className="flex flex-col lg:flex-row gap-4 justify-between items-stretch lg:items-center">
                     {/* Tabs de Estado */}
                     <div className="flex flex-wrap items-center gap-2 bg-slate-100 dark:bg-slate-950 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800">
@@ -368,7 +368,7 @@ export const AdminFinesPage = () => {
                         </p>
                     </div>
                 ) : (
-                    <div className="grid grid-cols-1 gap-4">
+                    <div className="pdb-admin-fines-list grid grid-cols-1 gap-4">
                         {filteredMultas.map(m => {
                             const isTardanza = (m.reason || '').toLowerCase().includes('tardanza');
                             const isFalta = (m.reason || '').toLowerCase().includes('falta');
@@ -385,7 +385,7 @@ export const AdminFinesPage = () => {
                                     key={m.id}
                                     initial={{ opacity: 0, y: 10 }}
                                     animate={{ opacity: 1, y: 0 }}
-                                    className={`bg-white dark:bg-slate-900 rounded-3xl p-5 md:p-6 border shadow-xl transition-all ${
+                                    className={`pdb-admin-fine-card bg-white dark:bg-slate-900 rounded-3xl p-5 md:p-6 border shadow-xl transition-all ${
                                         isEnRevision 
                                             ? 'border-yellow-400/50 dark:border-yellow-500/30 ring-2 ring-yellow-400/20' 
                                             : isPendiente
