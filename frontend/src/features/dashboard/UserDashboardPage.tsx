@@ -99,7 +99,7 @@ export const UserDashboardPage = () => {
                 <div className="relative z-10 flex flex-wrap items-center gap-3 w-full sm:w-auto justify-center">
                     <Button 
                         onClick={() => setShowFutModal(true)}
-                        className="bg-[#F00091] hover:bg-[#FF4DB5] text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl h-11 px-4 shadow-md flex items-center gap-2 shadow-[#F00091]/20"
+                        className="bg-[#A5E900] hover:bg-[#C8F34A] text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl h-11 px-4 shadow-md flex items-center gap-2 shadow-[#A5E900]/20"
                     >
                         <Sparkles className="w-4 h-4" /> Mi Carta FUT
                     </Button>
@@ -124,7 +124,7 @@ export const UserDashboardPage = () => {
                 {[
                     { title: "Próximas Convocatorias", value: totalUpcomingMatches, icon: Activity, color: "text-primary" },
                     { title: "Eventos Registrados", value: dashData?.stats?.registered_events || 0, icon: CalendarDays, color: "text-[#A5E900]" },
-                    { title: "Total Participaciones", value: dashData?.stats?.total_participations || 0, icon: Trophy, color: "text-accent" }
+                    { title: "Total Participaciones", value: dashData?.stats?.total_participations || 0, icon: Trophy, color: "text-emerald-400" }
                 ].map((stat, i) => (
                     <motion.div 
                         key={i}
@@ -235,7 +235,7 @@ export const UserDashboardPage = () => {
                 <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 }}>
                     <div className="flex justify-between items-center mb-6">
                         <h2 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Otros Eventos</h2>
-                        <span className="px-3 py-1 bg-accent/10 text-accent text-xs font-bold uppercase rounded-full">Inscrito</span>
+                        <span className="px-3 py-1 bg-accent/10 text-emerald-400 text-xs font-bold uppercase rounded-full">Inscrito</span>
                     </div>
                     
                     <div className="space-y-4">
