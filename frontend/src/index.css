@@ -1961,3 +1961,214 @@
     transform: none;
   }
 }
+
+
+/* ===== PDB visual overhaul: clean square controls (admin + players) ===== */
+/* Kept outside Tailwind layers so these design tokens win over legacy utility classes. */
+.pdb-shell {
+  --pdb-lime: #a5e900;
+  --pdb-emerald: #10b981;
+  --pdb-surface: #101720;
+  --pdb-surface-2: #151f2a;
+  --pdb-stroke: rgba(148,163,184,.16);
+  background: #080d13 !important;
+  color: #f4f7f9;
+}
+.pdb-shell,
+.pdb-shell * {
+  scrollbar-color: #344153 #0a1018;
+}
+.pdb-shell .pdb-header {
+  background: rgba(8,13,19,.97) !important;
+  background-image: none !important;
+  border-bottom: 1px solid rgba(165,233,0,.18) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.22) !important;
+  backdrop-filter: blur(18px);
+}
+.pdb-shell .pdb-sidebar {
+  background: #0b1119 !important;
+  background-image: none !important;
+  border-right: 1px solid rgba(148,163,184,.13) !important;
+}
+.pdb-shell .pdb-mobile-nav,
+.pdb-shell .pdb-mobile-menu-panel {
+  background: rgba(8,13,19,.98) !important;
+  background-image: none !important;
+  border-color: rgba(165,233,0,.2) !important;
+}
+.pdb-shell button,
+.pdb-shell [role="button"] {
+  border-radius: 9px !important;
+  box-shadow: none;
+  font-weight: 800;
+}
+.pdb-shell button:not(:disabled):hover,
+.pdb-shell [role="button"]:not([aria-disabled="true"]):hover {
+  filter: brightness(1.08);
+}
+.pdb-shell button:active,
+.pdb-shell [role="button"]:active {
+  transform: translateY(1px);
+}
+.pdb-shell input,
+.pdb-shell select,
+.pdb-shell textarea {
+  border-radius: 9px !important;
+  background: #0c141d !important;
+  border-color: rgba(148,163,184,.22) !important;
+}
+.pdb-shell .rounded-full { border-radius: 999px !important; }
+.pdb-shell .rounded-3xl,
+.pdb-shell .rounded-2xl,
+.pdb-shell .rounded-xl {
+  border-radius: 14px !important;
+}
+.pdb-shell .pdb-sidebar nav a,
+.pdb-shell .pdb-mobile-menu-panel nav a,
+.pdb-shell .pdb-mobile-menu-panel a[href] {
+  min-height: 48px !important;
+  margin: 3px 7px !important;
+  padding: 8px 10px !important;
+  border-radius: 10px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.pdb-shell .pdb-sidebar nav a:hover,
+.pdb-shell .pdb-mobile-menu-panel nav a:hover {
+  background: #151f2a !important;
+  border-color: rgba(165,233,0,.2) !important;
+}
+.pdb-shell .pdb-sidebar nav a[aria-current="page"],
+.pdb-shell .pdb-mobile-menu-panel nav a[aria-current="page"] {
+  color: #10170a !important;
+  background: #a5e900 !important;
+  border-color: #a5e900 !important;
+  box-shadow: none !important;
+  font-weight: 900 !important;
+}
+.pdb-shell .pdb-sidebar nav a[aria-current="page"] svg,
+.pdb-shell .pdb-mobile-menu-panel nav a[aria-current="page"] svg {
+  color: #10170a !important;
+  filter: none !important;
+}
+.pdb-shell .pdb-sidebar nav a svg,
+.pdb-shell .pdb-mobile-menu-panel nav a svg {
+  color: #a5e900 !important;
+  filter: none !important;
+}
+.pdb-shell .pdb-mobile-nav a {
+  min-height: 58px !important;
+  border-radius: 9px !important;
+  background: transparent !important;
+}
+.pdb-shell .pdb-mobile-nav a.text-lime-400 {
+  color: #a5e900 !important;
+}
+.pdb-shell .pdb-mobile-nav a > span:first-child {
+  background: #a5e900 !important;
+}
+.pdb-shell .pdb-content {
+  max-width: 1440px;
+}
+.pdb-shell .pdb-content section,
+.pdb-shell .pdb-content article,
+.pdb-shell .pdb-content [class*="shadow-"] {
+  box-shadow: none;
+}
+.pdb-shell .pdb-content article,
+.pdb-shell .pdb-content section > div[class*="rounded-"],
+.pdb-shell .pdb-content a[class*="border"][class*="rounded-"] {
+  border-color: rgba(148,163,184,.15);
+}
+.pdb-shell .pdb-content .bg-white,
+.pdb-shell .pdb-content .dark\:bg-slate-900,
+.pdb-shell .pdb-content .dark\:bg-\[\#101827\] {
+  background-color: #111a24 !important;
+  border-color: rgba(148,163,184,.15) !important;
+}
+.pdb-shell .pdb-content .text-slate-900,
+.pdb-shell .pdb-content .dark\:text-white {
+  color: #f4f7f9 !important;
+}
+.pdb-shell .pdb-content .text-slate-500,
+.pdb-shell .pdb-content .dark\:text-slate-400 {
+  color: #9aa9b8 !important;
+}
+/* Dashboard action tiles are now compact square controls, not wide pill cards. */
+.pdb-shell .pdb-dashboard--admin section a.group {
+  min-height: 132px !important;
+  padding: 16px 10px !important;
+  gap: 10px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(148,163,184,.17) !important;
+  background: #111a24 !important;
+  box-shadow: none !important;
+}
+.pdb-shell .pdb-dashboard--admin section a.group:hover {
+  border-color: rgba(165,233,0,.65) !important;
+  background: #16222b !important;
+  transform: translateY(-2px);
+}
+.pdb-shell .pdb-dashboard--admin section a.group > div:first-child {
+  width: 48px !important;
+  height: 48px !important;
+  flex-basis: 48px !important;
+  border-radius: 10px !important;
+  background: rgba(165,233,0,.12) !important;
+  color: #a5e900 !important;
+}
+.pdb-shell .pdb-dashboard--player > div:first-child {
+  border-radius: 14px !important;
+  border-color: rgba(165,233,0,.2) !important;
+  background: linear-gradient(120deg,#111b25,#0d151e) !important;
+  box-shadow: none !important;
+}
+.pdb-shell .pdb-dashboard--player > div:first-child > div:last-child > button,
+.pdb-shell .pdb-dashboard--player > div:first-child > div:last-child > a > button {
+  min-height: 82px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(165,233,0,.24) !important;
+  background: #17232c !important;
+  color: #dff7a2 !important;
+  box-shadow: none !important;
+}
+.pdb-shell .pdb-dashboard--player > div:first-child > div:last-child > button:hover,
+.pdb-shell .pdb-dashboard--player > div:first-child > div:last-child > a > button:hover {
+  background: #a5e900 !important;
+  color: #10170a !important;
+}
+.pdb-shell .pdb-dashboard--player > div:first-child > div:last-child > button svg,
+.pdb-shell .pdb-dashboard--player > div:first-child > div:last-child > a > button svg {
+  color: inherit !important;
+}
+.pdb-shell .pdb-dashboard--player .grid > article {
+  border-radius: 12px !important;
+  background: #111a24 !important;
+  border-color: rgba(148,163,184,.15) !important;
+  box-shadow: none !important;
+}
+.pdb-shell a[class*="hover:border-primary"]:hover,
+.pdb-shell a[class*="hover:border-lime"]:hover,
+.pdb-shell button[class*="hover:border-primary"]:hover {
+  border-color: rgba(165,233,0,.55) !important;
+  box-shadow: none !important;
+}
+.pdb-shell :focus-visible {
+  outline: 2px solid #a5e900 !important;
+  outline-offset: 2px;
+}
+@media (max-width: 767px) {
+  .pdb-shell .pdb-content { padding: 14px 12px 92px !important; }
+  .pdb-shell .pdb-dashboard--admin section a.group { min-height: 112px !important; }
+  .pdb-shell .pdb-dashboard--player > div:first-child > div:last-child {
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+    gap: 7px !important;
+  }
+  .pdb-shell .pdb-dashboard--player > div:first-child > div:last-child > button,
+  .pdb-shell .pdb-dashboard--player > div:first-child > div:last-child > a > button {
+    min-height: 76px !important;
+    padding: 8px 4px !important;
+    font-size: 10px !important;
+  }
+}
