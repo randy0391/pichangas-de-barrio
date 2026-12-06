@@ -2343,3 +2343,120 @@
     font-size: 9px !important;
   }
 }
+
+
+/* ===== Compact square layout: reduce vertical scrolling on admin screens ===== */
+.pdb-shell .pdb-admin-stat {
+  min-height: 132px;
+  padding: 14px !important;
+  border-radius: 12px !important;
+}
+.pdb-shell .pdb-admin-stat .relative.flex {
+  align-items: center;
+}
+.pdb-shell .pdb-admin-stat .relative.flex > div:first-child p:nth-child(2) {
+  margin-top: 8px !important;
+  font-size: clamp(1.65rem, 4vw, 2.25rem);
+}
+.pdb-shell .pdb-admin-stat .relative.flex > div:last-child {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px !important;
+}
+.pdb-shell .pdb-admin-shortcut {
+  min-height: 138px !important;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 9px !important;
+  padding: 13px !important;
+  border-radius: 11px !important;
+}
+.pdb-shell .pdb-admin-shortcut > div:first-child {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 8px !important;
+}
+.pdb-shell .pdb-admin-shortcut > div:first-child svg {
+  width: 19px;
+  height: 19px;
+}
+.pdb-shell .pdb-admin-shortcut h3 {
+  font-size: 13px;
+  line-height: 1.25;
+}
+.pdb-shell .pdb-admin-shortcut p {
+  font-size: 10px;
+  line-height: 1.35;
+}
+.pdb-shell .pdb-admin-shortcut > svg {
+  display: none;
+}
+.pdb-shell .pdb-admin-match-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px !important;
+  align-items: start;
+}
+.pdb-shell .pdb-admin-match-card {
+  border-radius: 12px !important;
+}
+.pdb-shell .pdb-admin-match-card-body {
+  padding: 14px !important;
+  gap: 12px !important;
+}
+.pdb-shell .pdb-admin-match-progress {
+  padding: 10px !important;
+  border-radius: 9px !important;
+}
+.pdb-shell .pdb-admin-match-card-body .flex.flex-wrap.items-center.justify-between.gap-3 {
+  gap: 8px !important;
+}
+@media (min-width: 900px) {
+  .pdb-shell .pdb-admin-match-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .pdb-shell .pdb-admin-stat {
+    min-height: 116px;
+    padding: 11px !important;
+  }
+  .pdb-shell .pdb-admin-stat .relative.flex > div:first-child p:first-child {
+    font-size: 9px;
+    line-height: 1.25;
+  }
+  .pdb-shell .pdb-admin-stat .relative.flex > div:first-child p:nth-child(2) {
+    margin-top: 6px !important;
+    font-size: 1.8rem;
+  }
+  .pdb-shell .pdb-admin-stat .relative.flex > div:last-child {
+    width: 32px;
+    height: 32px;
+  }
+  .pdb-shell .pdb-admin-shortcut {
+    min-height: 120px !important;
+    padding: 11px !important;
+  }
+  .pdb-shell .pdb-admin-shortcut p {
+    display: none;
+  }
+  .pdb-shell .pdb-admin-match-card-body {
+    padding: 12px !important;
+    gap: 10px !important;
+  }
+  .pdb-shell .pdb-admin-match-progress > div:first-child {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+}
+@media (max-width: 380px) {
+  .pdb-shell .pdb-admin-shortcut {
+    min-height: 108px !important;
+  }
+  .pdb-shell .pdb-admin-shortcut h3 {
+    font-size: 11px;
+  }
+}
