@@ -72,7 +72,7 @@ export const AdminDashboardPage = () => {
                     </div>
                     <span className="hidden text-xs font-medium text-slate-500 sm:block">Datos del sistema</span>
                 </div>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 xl:grid-cols-4">
                     {scoreboards.map((stat, i) => (
                         <motion.article
                             key={stat.title}
@@ -80,7 +80,7 @@ export const AdminDashboardPage = () => {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.08 * i, duration: 0.35 }}
                             whileHover={{ y: -4 }}
-                            className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-black/10 dark:border-white/[0.07] dark:bg-[#101827]"
+                            className="pdb-admin-stat group relative overflow-hidden rounded-xl border border-slate-200/80 bg-white p-4 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-black/10 dark:border-white/[0.07] dark:bg-[#101827]"
                         >
                             <div className={`pointer-events-none absolute -right-8 -top-10 h-32 w-32 rounded-full bg-gradient-to-br ${stat.tone} blur-2xl transition-transform duration-500 group-hover:scale-125`} />
                             <div className="relative flex items-start justify-between gap-3">
@@ -114,12 +114,12 @@ export const AdminDashboardPage = () => {
                         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Las herramientas que más utilizas, siempre a mano.</p>
                     </div>
                 </div>
-                <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                     {shortcuts.map((item, i) => (
                         <motion.div key={item.to} whileHover={{ y: -3 }} whileTap={{ scale: 0.985 }}>
                             <Link
                                 to={item.to}
-                                className={`group flex min-h-28 items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 transition-all duration-300 hover:bg-white hover:shadow-lg dark:border-white/[0.07] dark:bg-white/[0.025] dark:hover:bg-white/[0.05] ${item.glow}`}
+                                className={`pdb-admin-shortcut group flex min-h-28 items-center gap-4 rounded-xl border border-slate-200 bg-slate-50/70 p-3 transition-all duration-300 hover:bg-white hover:shadow-lg dark:border-white/[0.07] dark:bg-white/[0.025] dark:hover:bg-white/[0.05] ${item.glow}`}
                             >
                                 <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${item.iconBg} ${item.color} transition-transform duration-300 group-hover:scale-110`}>
                                     <item.icon size={22} />
