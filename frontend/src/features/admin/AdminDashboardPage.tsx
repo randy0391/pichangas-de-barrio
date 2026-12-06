@@ -13,15 +13,15 @@ export const AdminDashboardPage = () => {
     if (isLoading) return <div className="py-20 flex justify-center"><FootballSpinner /></div>;
 
     const scoreboards = [
-        { title: 'Plantel total', value: adminStats?.stats?.total_members || 0, icon: Users, tone: 'from-[#F00091]/20 to-[#F00091]/5', color: 'text-[#F00091]', label: 'Jugadores registrados' },
+        { title: 'Plantel total', value: adminStats?.stats?.total_members || 0, icon: Users, tone: 'from-[#10B981]/20 to-[#10B981]/5', color: 'text-[#A5E900]', label: 'Jugadores registrados' },
         { title: 'Partidos activos', value: adminStats?.stats?.active_convocatorias || 0, icon: Activity, tone: 'from-[#A5E900]/20 to-[#A5E900]/5', color: 'text-[#A5E900]', label: 'Convocatorias en curso' },
-        { title: 'Eventos', value: adminStats?.stats?.total_events || 0, icon: Calendar, tone: 'from-[#00C9E8]/20 to-[#00C9E8]/5', color: 'text-[#00C9E8]', label: 'Actividades registradas' },
+        { title: 'Eventos', value: adminStats?.stats?.total_events || 0, icon: Calendar, tone: 'from-[#A5E900]/20 to-[#A5E900]/5', color: 'text-[#A5E900]', label: 'Actividades registradas' },
         { title: 'Noticias', value: adminStats?.stats?.total_posts || 0, icon: Megaphone, tone: 'from-white/10 to-white/[0.02]', color: 'text-white', label: 'Publicaciones realizadas' },
     ];
 
     const shortcuts = [
-        { title: 'Nueva convocatoria', description: 'Organiza el próximo encuentro', to: '/admin/convocatorias', icon: Plus, color: 'text-[#F00091]', glow: 'group-hover:border-[#F00091]/60', iconBg: 'bg-[#F00091]/10' },
-        { title: 'Añadir fotografías', description: 'Comparte los mejores momentos', to: '/admin/galeria', icon: ImagePlus, color: 'text-[#00C9E8]', glow: 'group-hover:border-[#00C9E8]/60', iconBg: 'bg-[#00C9E8]/10' },
+        { title: 'Nueva convocatoria', description: 'Organiza el próximo encuentro', to: '/admin/convocatorias', icon: Plus, color: 'text-[#A5E900]', glow: 'group-hover:border-[#A5E900]/60', iconBg: 'bg-[#A5E900]/10' },
+        { title: 'Añadir fotografías', description: 'Comparte los mejores momentos', to: '/admin/galeria', icon: ImagePlus, color: 'text-[#A5E900]', glow: 'group-hover:border-[#A5E900]/60', iconBg: 'bg-[#A5E900]/10' },
         { title: 'Publicar noticia', description: 'Mantén informada a la comunidad', to: '/admin/noticias', icon: Megaphone, color: 'text-[#A5E900]', glow: 'group-hover:border-[#A5E900]/60', iconBg: 'bg-[#A5E900]/10' },
     ];
 
@@ -33,19 +33,19 @@ export const AdminDashboardPage = () => {
                 transition={{ duration: 0.45, ease: 'easeOut' }}
                 className="relative isolate overflow-hidden rounded-[2rem] border border-white/10 bg-[#080D1B] px-6 py-8 shadow-2xl shadow-black/20 sm:px-9 sm:py-10 lg:px-11"
             >
-                <div className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full bg-[#00C9E8]/10 blur-3xl" />
-                <div className="pointer-events-none absolute -bottom-36 left-1/3 h-80 w-80 rounded-full bg-[#F00091]/15 blur-3xl" />
+                <div className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full bg-[#A5E900]/10 blur-3xl" />
+                <div className="pointer-events-none absolute -bottom-36 left-1/3 h-80 w-80 rounded-full bg-[#10B981]/15 blur-3xl" />
                 <div className="pointer-events-none absolute right-8 top-8 hidden h-44 w-44 rounded-full border border-white/[0.06] sm:block" />
                 <div className="pointer-events-none absolute right-16 top-16 hidden h-28 w-28 rounded-full border border-[#A5E900]/20 sm:block" />
 
                 <div className="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
                     <div className="max-w-2xl">
-                        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#00C9E8]/25 bg-[#00C9E8]/10 px-3.5 py-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-[#58E5F5]">
+                        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#A5E900]/25 bg-[#A5E900]/10 px-3.5 py-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-[#58E5F5]">
                             <ShieldCheck size={13} /> Centro de administración
                         </div>
                         <h1 className="text-3xl font-black leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-5xl">
                             Tu comunidad,
-                            <span className="block bg-gradient-to-r from-[#F00091] via-[#00C9E8] to-[#A5E900] bg-clip-text text-transparent"> bajo control.</span>
+                            <span className="block bg-gradient-to-r from-[#A5E900] via-[#10B981] to-[#A5E900] bg-clip-text text-transparent"> bajo control.</span>
                         </h1>
                         <p className="mt-4 max-w-xl text-sm leading-6 text-slate-400 sm:text-base">
                             Administra la actividad de Pichangas de Barrio desde un solo lugar. Revisa el estado del club y accede rápidamente a las herramientas de gestión.
@@ -67,7 +67,7 @@ export const AdminDashboardPage = () => {
             <section aria-label="Indicadores generales">
                 <div className="mb-4 flex items-end justify-between gap-3">
                     <div>
-                        <p className="text-[10px] font-black uppercase tracking-[0.22em] text-[#00C9E8]">Vista general</p>
+                        <p className="text-[10px] font-black uppercase tracking-[0.22em] text-[#A5E900]">Vista general</p>
                         <h2 className="mt-1 text-xl font-black tracking-tight text-slate-900 dark:text-white sm:text-2xl">Indicadores del club</h2>
                     </div>
                     <span className="hidden text-xs font-medium text-slate-500 sm:block">Datos del sistema</span>
@@ -109,7 +109,7 @@ export const AdminDashboardPage = () => {
             >
                 <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <p className="text-[10px] font-black uppercase tracking-[0.22em] text-[#F00091]">Acceso directo</p>
+                        <p className="text-[10px] font-black uppercase tracking-[0.22em] text-[#A5E900]">Acceso directo</p>
                         <h2 className="mt-1 text-xl font-black tracking-tight text-slate-900 dark:text-white sm:text-2xl">Atajos de gestión</h2>
                         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Las herramientas que más utilizas, siempre a mano.</p>
                     </div>
