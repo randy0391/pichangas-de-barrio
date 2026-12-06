@@ -3125,3 +3125,123 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* ===== Second pass: admin management, reports and player-facing sections ===== */
+.pdb-shell .pdb-content .pdb-premium-page--admin-events,
+.pdb-shell .pdb-content .pdb-premium-page--admin-galleries,
+.pdb-shell .pdb-content .pdb-premium-page--admin-posts,
+.pdb-shell .pdb-content .pdb-premium-page--history,
+.pdb-shell .pdb-content .pdb-premium-page--members,
+.pdb-shell .pdb-content .pdb-premium-page--events,
+.pdb-shell .pdb-content .pdb-premium-page--news {
+  color: #e8edf5;
+  min-width: 0;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-events h1,
+.pdb-shell .pdb-content .pdb-premium-page--admin-galleries h1,
+.pdb-shell .pdb-content .pdb-premium-page--admin-posts h1,
+.pdb-shell .pdb-content .pdb-premium-page--history h1,
+.pdb-shell .pdb-content .pdb-premium-page--members h1,
+.pdb-shell .pdb-content .pdb-premium-page--events h1,
+.pdb-shell .pdb-content .pdb-premium-page--news h1 {
+  letter-spacing: -.035em;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-events [class*="rounded-3xl"],
+.pdb-shell .pdb-content .pdb-premium-page--admin-galleries [class*="rounded-3xl"],
+.pdb-shell .pdb-content .pdb-premium-page--admin-posts [class*="rounded-3xl"],
+.pdb-shell .pdb-content .pdb-premium-page--history [class*="rounded-3xl"],
+.pdb-shell .pdb-content .pdb-premium-page--members [class*="rounded-3xl"],
+.pdb-shell .pdb-content .pdb-premium-page--events [class*="rounded-3xl"],
+.pdb-shell .pdb-content .pdb-premium-page--news [class*="rounded-3xl"] {
+  border-radius: 12px !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-events button,
+.pdb-shell .pdb-content .pdb-premium-page--admin-galleries button,
+.pdb-shell .pdb-content .pdb-premium-page--admin-posts button,
+.pdb-shell .pdb-content .pdb-premium-page--history button,
+.pdb-shell .pdb-content .pdb-premium-page--members button,
+.pdb-shell .pdb-content .pdb-premium-page--events button,
+.pdb-shell .pdb-content .pdb-premium-page--news button {
+  border-radius: 8px !important;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  white-space: normal;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-events button svg,
+.pdb-shell .pdb-content .pdb-premium-page--admin-galleries button svg,
+.pdb-shell .pdb-content .pdb-premium-page--admin-posts button svg,
+.pdb-shell .pdb-content .pdb-premium-page--history button svg,
+.pdb-shell .pdb-content .pdb-premium-page--members button svg,
+.pdb-shell .pdb-content .pdb-premium-page--events button svg,
+.pdb-shell .pdb-content .pdb-premium-page--news button svg {
+  flex: 0 0 auto;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-events input,
+.pdb-shell .pdb-content .pdb-premium-page--admin-events textarea,
+.pdb-shell .pdb-content .pdb-premium-page--admin-galleries input,
+.pdb-shell .pdb-content .pdb-premium-page--admin-galleries textarea,
+.pdb-shell .pdb-content .pdb-premium-page--admin-posts input,
+.pdb-shell .pdb-content .pdb-premium-page--admin-posts textarea,
+.pdb-shell .pdb-content .pdb-premium-page--history input,
+.pdb-shell .pdb-content .pdb-premium-page--members input,
+.pdb-shell .pdb-content .pdb-premium-page--events input,
+.pdb-shell .pdb-content .pdb-premium-page--news input {
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 8px !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-events table,
+.pdb-shell .pdb-content .pdb-premium-page--admin-members table,
+.pdb-shell .pdb-content .pdb-premium-page--history table {
+  min-width: 640px;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-events [class*="overflow-x-auto"],
+.pdb-shell .pdb-content .pdb-premium-page--members [class*="overflow-x-auto"],
+.pdb-shell .pdb-content .pdb-premium-page--history [class*="overflow-x-auto"] {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 767px) {
+  .pdb-shell .pdb-content .pdb-premium-page--admin-events,
+  .pdb-shell .pdb-content .pdb-premium-page--admin-galleries,
+  .pdb-shell .pdb-content .pdb-premium-page--admin-posts,
+  .pdb-shell .pdb-content .pdb-premium-page--history,
+  .pdb-shell .pdb-content .pdb-premium-page--members,
+  .pdb-shell .pdb-content .pdb-premium-page--events,
+  .pdb-shell .pdb-content .pdb-premium-page--news {
+    padding: 8px 0 !important;
+    gap: 14px !important;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--admin-events h1,
+  .pdb-shell .pdb-content .pdb-premium-page--admin-galleries h1,
+  .pdb-shell .pdb-content .pdb-premium-page--admin-posts h1,
+  .pdb-shell .pdb-content .pdb-premium-page--history h1,
+  .pdb-shell .pdb-content .pdb-premium-page--members h1,
+  .pdb-shell .pdb-content .pdb-premium-page--events h1,
+  .pdb-shell .pdb-content .pdb-premium-page--news h1 {
+    font-size: clamp(1.45rem, 6vw, 2rem) !important;
+    line-height: 1.15;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--admin-events [class*="rounded-3xl"],
+  .pdb-shell .pdb-content .pdb-premium-page--admin-galleries [class*="rounded-3xl"],
+  .pdb-shell .pdb-content .pdb-premium-page--admin-posts [class*="rounded-3xl"],
+  .pdb-shell .pdb-content .pdb-premium-page--history [class*="rounded-3xl"],
+  .pdb-shell .pdb-content .pdb-premium-page--members [class*="rounded-3xl"] {
+    padding: 12px !important;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--admin-events button,
+  .pdb-shell .pdb-content .pdb-premium-page--admin-galleries button,
+  .pdb-shell .pdb-content .pdb-premium-page--admin-posts button,
+  .pdb-shell .pdb-content .pdb-premium-page--history button,
+  .pdb-shell .pdb-content .pdb-premium-page--members button,
+  .pdb-shell .pdb-content .pdb-premium-page--events button,
+  .pdb-shell .pdb-content .pdb-premium-page--news button {
+    min-height: 38px;
+    padding: 8px 11px;
+  }
+}
