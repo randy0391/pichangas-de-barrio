@@ -1209,7 +1209,7 @@ export const AdminConvocatoriasPage = () => {
                                     {/* Barra de Acciones Rediseñada y Limpia */}
                                     <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800/80">
                                         {/* Acciones Primarias */}
-                                        <div className="flex flex-wrap items-center gap-2">
+                                        <div className="pdb-match-primary-actions grid grid-cols-3 gap-2">
                                             {/* Botón Tomar Lista / Asistencia */}
                                             <Button 
                                                 onClick={() => setAttendanceDialogId(c.id)} 
@@ -1253,7 +1253,7 @@ export const AdminConvocatoriasPage = () => {
                                         </div>
 
                                         {/* Acciones Secundarias (Ver Página, Editar, Eliminar) */}
-                                        <div className="flex items-center gap-2">
+                                        <div className="pdb-match-secondary-actions flex items-center gap-2">
                                             {/* Ver Página Pública */}
                                             <Link to={`/convocatorias/${c.id}`}>
                                                 <Button 
