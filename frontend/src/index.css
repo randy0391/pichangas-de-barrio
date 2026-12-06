@@ -4,13 +4,13 @@
 
 @theme {
   /* Pichangas de Barrio — colores tomados de la identidad del logo */
-  --color-primary: #F00091;
-  --color-primary-light: #FF4DB5;
-  --color-primary-dark: #B8006D;
+  --color-primary: #A5E900;
+  --color-primary-light: #C8F34A;
+  --color-primary-dark: #6F9F00;
 
-  --color-accent: #00C9E8;
-  --color-accent-light: #5CE5F7;
-  --color-accent-dark: #0098B5;
+  --color-accent: #10B981;
+  --color-accent-light: #6EE7B7;
+  --color-accent-dark: #047857;
 
   --color-lime: #A5E900;
   --color-dark-bg: #08090D;
@@ -25,9 +25,9 @@
     --card-foreground: 210 20% 98%;
     --popover: 240 12% 8%;
     --popover-foreground: 210 20% 98%;
-    --primary: 324 100% 47%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 188 100% 45%;
+    --primary: 77 100% 45%;
+    --primary-foreground: 220 20% 8%;
+    --secondary: 158 64% 42%;
     --secondary-foreground: 220 20% 8%;
     --muted: 225 14% 13%;
     --muted-foreground: 215 12% 66%;
@@ -37,7 +37,7 @@
     --destructive-foreground: 210 40% 98%;
     --border: 225 14% 17%;
     --input: 225 14% 17%;
-    --ring: 324 100% 58%;
+    --ring: 77 100% 45%;
     --radius: 0.9rem;
   }
 
@@ -1491,5 +1491,138 @@
   }
   .pdb-auth-page--login .pdb-auth-form h2 {
     font-size: clamp(1.45rem, 7vw, 1.8rem);
+  }
+}
+
+
+/* ===== PDB Quick Tiles UI — shared player/admin refresh ===== */
+@layer components {
+  .pdb-shell {
+    --pdb-tile-bg: linear-gradient(145deg, rgb(24 32 43 / 96%), rgb(11 16 25 / 98%));
+    --pdb-tile-border: rgb(148 163 184 / 22%);
+    --pdb-lime: #a5e900;
+    --pdb-green: #10b981;
+  }
+
+  /* Clear, consistent touch targets throughout the application. */
+  .pdb-shell button {
+    min-height: 42px;
+    border-radius: 14px;
+    font-weight: 750;
+    letter-spacing: -.015em;
+    touch-action: manipulation;
+  }
+
+  .pdb-shell button:active,
+  .pdb-shell a:active {
+    transform: scale(.975);
+  }
+
+  .pdb-shell input,
+  .pdb-shell select,
+  .pdb-shell textarea {
+    min-height: 44px;
+    border-radius: 13px;
+  }
+
+  /* Sidebar and mobile menu become compact, icon-led square tiles. */
+  .pdb-sidebar nav a,
+  .pdb-mobile-menu-panel nav a,
+  .pdb-mobile-menu-panel a[href] {
+    min-height: 54px;
+    margin-block: 5px;
+    padding: 9px 12px;
+    border: 1px solid rgb(148 163 184 / 12%);
+    border-radius: 15px;
+    background: linear-gradient(145deg, rgb(24 32 43 / 88%), rgb(11 16 25 / 92%));
+    box-shadow: inset 0 1px rgb(255 255 255 / 3%);
+  }
+
+  .pdb-sidebar nav a > svg,
+  .pdb-mobile-menu-panel a[href] > svg {
+    width: 20px;
+    height: 20px;
+    color: #a5e900;
+  }
+
+  .pdb-sidebar nav a[class*="bg-slate-800/90"],
+  .pdb-mobile-menu-panel a[class*="bg-slate-800/90"] {
+    background: linear-gradient(135deg, #a5e900, #65c900) !important;
+    border-color: rgb(200 243 74 / 75%) !important;
+    color: #07100a !important;
+    box-shadow: 0 8px 22px rgb(132 204 22 / 18%), inset 0 1px rgb(255 255 255 / 35%);
+  }
+
+  .pdb-sidebar nav a[class*="bg-slate-800/90"] svg,
+  .pdb-mobile-menu-panel a[class*="bg-slate-800/90"] svg {
+    color: #07100a !important;
+    filter: none !important;
+  }
+
+  .pdb-sidebar nav a:not([class*="bg-slate-800/90"]):hover,
+  .pdb-mobile-menu-panel a:not([class*="bg-slate-800/90"]):hover {
+    border-color: rgb(165 233 0 / 42%);
+    background: linear-gradient(145deg, rgb(30 43 35 / 95%), rgb(12 20 19 / 98%));
+  }
+
+  /* Dashboard shortcut cards: stronger tile silhouette and clearer hierarchy. */
+  .pdb-dashboard a.group,
+  .pdb-dashboard a[class*="rounded-2xl"][class*="border"] {
+    border-radius: 18px;
+  }
+
+  .pdb-dashboard--admin section a.group {
+    min-height: 112px;
+    border-color: var(--pdb-tile-border);
+    background: var(--pdb-tile-bg);
+    box-shadow: inset 0 1px rgb(255 255 255 / 4%);
+  }
+
+  .pdb-dashboard--admin section a.group:hover {
+    border-color: rgb(165 233 0 / 55%);
+    box-shadow: 0 12px 28px rgb(0 0 0 / 24%), 0 0 0 1px rgb(165 233 0 / 8%);
+  }
+
+  .pdb-dashboard--admin section a.group > div:first-child {
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    background: rgb(165 233 0 / 12%);
+    color: #a5e900;
+  }
+
+  .pdb-dashboard--player > div:first-child button,
+  .pdb-dashboard--player > div:first-child a button {
+    min-height: 54px;
+    border-radius: 15px;
+  }
+
+  /* Keep the bottom navigation easy to hit on small screens. */
+  .pdb-mobile-nav a {
+    min-height: 56px;
+    border-radius: 14px;
+  }
+}
+
+@media (max-width: 767px) {
+  .pdb-shell button {
+    min-height: 46px;
+  }
+
+  .pdb-sidebar nav a,
+  .pdb-mobile-menu-panel nav a,
+  .pdb-mobile-menu-panel a[href] {
+    min-height: 56px;
+  }
+
+  .pdb-dashboard--admin section a.group {
+    min-height: 92px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdb-shell button:active,
+  .pdb-shell a:active {
+    transform: none;
   }
 }
