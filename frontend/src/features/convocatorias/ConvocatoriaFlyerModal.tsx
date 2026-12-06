@@ -190,8 +190,8 @@ export const ConvocatoriaFlyerModal: React.FC<ConvocatoriaFlyerModalProps> = ({
     drawGlow(60, 100, 390, 'rgba(240,0,145,.20)');
     drawGlow(width - 60, 390, 430, 'rgba(0,201,232,.16)');
     const brandBar = ctx.createLinearGradient(0, 0, width, 0);
-    brandBar.addColorStop(0, '#F00091');
-    brandBar.addColorStop(0.52, '#00C9E8');
+    brandBar.addColorStop(0, '#A5E900');
+    brandBar.addColorStop(0.52, '#10B981');
     brandBar.addColorStop(1, '#A5E900');
     ctx.fillStyle = brandBar;
     ctx.fillRect(0, 0, width, 14);
@@ -215,7 +215,7 @@ export const ConvocatoriaFlyerModal: React.FC<ConvocatoriaFlyerModalProps> = ({
     ctx.fillStyle = '#ffffff';
     ctx.font = '900 56px sans-serif';
     ctx.fillText('PICHANGAS', 225, 112);
-    ctx.fillStyle = '#00C9E8';
+    ctx.fillStyle = '#10B981';
     ctx.font = '900 42px sans-serif';
     ctx.fillText('DE BARRIO FC', 228, 162);
     ctx.fillStyle = '#aab7ca';
@@ -223,7 +223,7 @@ export const ConvocatoriaFlyerModal: React.FC<ConvocatoriaFlyerModalProps> = ({
     ctx.fillText('FÚTBOL • AMISTAD • BARRIO', 230, 198);
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#F00091';
+    ctx.fillStyle = '#A5E900';
     roundRect(80, 245, width - 160, 54, 18);
     ctx.fill();
     ctx.fillStyle = '#ffffff';
@@ -240,8 +240,8 @@ export const ConvocatoriaFlyerModal: React.FC<ConvocatoriaFlyerModalProps> = ({
     const infoGap = 18;
     const infoWidth = (width - 112 - infoGap) / 2;
     [
-      { x: 56, label: 'FECHA Y HORA', value: dateTimeText, color: '#00C9E8' },
-      { x: 56 + infoWidth + infoGap, label: 'LUGAR DEL ENCUENTRO', value: venueText, color: '#F00091' }
+      { x: 56, label: 'FECHA Y HORA', value: dateTimeText, color: '#10B981' },
+      { x: 56 + infoWidth + infoGap, label: 'LUGAR DEL ENCUENTRO', value: venueText, color: '#A5E900' }
     ].forEach((item) => {
       ctx.fillStyle = 'rgba(255,255,255,.07)';
       ctx.strokeStyle = 'rgba(255,255,255,.16)';
@@ -259,7 +259,7 @@ export const ConvocatoriaFlyerModal: React.FC<ConvocatoriaFlyerModalProps> = ({
     });
 
     if (hasTeams) {
-      const accents = ['#F00091', '#00C9E8', '#A5E900', '#f59e0b', '#a78bfa', '#fb7185'];
+      const accents = ['#A5E900', '#10B981', '#A5E900', '#f59e0b', '#a78bfa', '#fb7185'];
       teams.forEach((team, index) => {
         const col = index % columns;
         const row = Math.floor(index / columns);
@@ -318,7 +318,7 @@ export const ConvocatoriaFlyerModal: React.FC<ConvocatoriaFlyerModalProps> = ({
       ctx.fill();
       ctx.stroke();
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#00C9E8';
+      ctx.fillStyle = '#10B981';
       ctx.font = '900 34px sans-serif';
       ctx.fillText('EQUIPOS POR SORTEAR', width / 2, teamsTop + 95);
       ctx.fillStyle = '#ffffff';
@@ -399,7 +399,7 @@ export const ConvocatoriaFlyerModal: React.FC<ConvocatoriaFlyerModalProps> = ({
         {/* Header */}
         <div className="shrink-0 flex items-center justify-between gap-3 border-b border-slate-800 px-3 py-2 sm:px-4 sm:py-2.5">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#F00091] to-[#00C9E8] text-white flex items-center justify-center font-black shadow-md">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#A5E900] to-[#10B981] text-white flex items-center justify-center font-black shadow-md">
               <Sparkles size={20} />
             </div>
             <div>
@@ -407,7 +407,7 @@ export const ConvocatoriaFlyerModal: React.FC<ConvocatoriaFlyerModalProps> = ({
                 <h3 className="font-black text-base sm:text-lg text-white uppercase tracking-tight">
                   Diseñador de flyer oficial
                 </h3>
-                <span className="px-2 py-0.5 rounded-full bg-cyan-400/10 text-cyan-300 border border-cyan-400/20 text-[10px] font-black uppercase">PDB FC</span>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-400/10 text-emerald-300 border border-emerald-400/20 text-[10px] font-black uppercase">PDB FC</span>
               </div>
               <p className="text-[11px] sm:text-xs text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                 <span>Plantilla propia • {numTeams} equipos • fotos de jugadores</span>
@@ -430,11 +430,11 @@ export const ConvocatoriaFlyerModal: React.FC<ConvocatoriaFlyerModalProps> = ({
         {/* Quick Customization Toolbar */}
         <div className="shrink-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
           <div className="flex items-center gap-2 bg-slate-950 px-3 py-2 rounded-xl border border-slate-800 min-w-0">
-            <MapPin size={14} className="text-[#F00091] shrink-0" /><span className="text-slate-400 font-bold shrink-0">Lugar:</span>
+            <MapPin size={14} className="text-[#A5E900] shrink-0" /><span className="text-slate-400 font-bold shrink-0">Lugar:</span>
             <input type="text" value={venueText} onChange={(e) => setVenueText(e.target.value)} placeholder="Lugar del encuentro" className="w-full min-w-0 bg-transparent text-white font-bold outline-none" />
           </div>
           <div className="flex items-center gap-2 bg-slate-950 px-3 py-2 rounded-xl border border-slate-800 min-w-0">
-            <Calendar size={14} className="text-cyan-400 shrink-0" /><span className="text-slate-400 font-bold shrink-0">Fecha:</span>
+            <Calendar size={14} className="text-emerald-400 shrink-0" /><span className="text-slate-400 font-bold shrink-0">Fecha:</span>
             <input type="text" value={dateTimeText} onChange={(e) => setDateTimeText(e.target.value)} placeholder="Día y hora" className="w-full min-w-0 bg-transparent text-white font-bold outline-none" />
           </div>
           <div className="flex items-center gap-2 bg-slate-950 px-3 py-2 rounded-xl border border-slate-800 min-w-0">
@@ -442,14 +442,14 @@ export const ConvocatoriaFlyerModal: React.FC<ConvocatoriaFlyerModalProps> = ({
             <input type="text" value={categoryText} onChange={(e) => setCategoryText(e.target.value.toUpperCase())} placeholder="FÚTBOL 7" className="w-full min-w-0 bg-transparent text-white font-black uppercase outline-none" />
           </div>
           <div className="flex items-center gap-2 bg-slate-950 px-3 py-2 rounded-xl border border-slate-800 min-w-0">
-            <Sparkles size={14} className="text-[#F00091] shrink-0" /><span className="text-slate-400 font-bold shrink-0">Frase:</span>
+            <Sparkles size={14} className="text-[#A5E900] shrink-0" /><span className="text-slate-400 font-bold shrink-0">Frase:</span>
             <input type="text" value={headlineText} onChange={(e) => setHeadlineText(e.target.value.toUpperCase())} placeholder="Frase principal" className="w-full min-w-0 bg-transparent text-white font-bold outline-none" />
           </div>
           <div className="flex items-center gap-2 bg-slate-950 px-3 py-2 rounded-xl border border-slate-800 min-w-0">
             <Phone size={14} className="text-emerald-400 shrink-0" /><span className="text-slate-400 font-bold shrink-0">Info:</span>
             <input type="text" value={contactPhone} onChange={(e) => setContactPhone(e.target.value)} placeholder="Teléfono de contacto" className="w-full min-w-0 bg-transparent text-white font-bold outline-none" />
           </div>
-          <button type="button" onClick={() => { refetch(); }} className="flex items-center justify-center gap-2 rounded-xl border border-cyan-400/25 bg-cyan-400/10 px-3 py-2 text-cyan-300 font-bold hover:bg-cyan-400/15 transition-colors">
+          <button type="button" onClick={() => { refetch(); }} className="flex items-center justify-center gap-2 rounded-xl border border-emerald-400/25 bg-emerald-400/10 px-3 py-2 text-emerald-300 font-bold hover:bg-emerald-400/15 transition-colors">
             <RefreshCw size={14} className={isLoadingFull ? 'animate-spin' : ''} /> Actualizar jugadores
           </button>
         </div>
@@ -486,7 +486,7 @@ export const ConvocatoriaFlyerModal: React.FC<ConvocatoriaFlyerModalProps> = ({
             type="button"
             onClick={handleCopyImage}
             disabled={!previewUrl}
-            className="h-11 bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-cyan-400/30 hover:border-cyan-400 font-bold text-xs uppercase tracking-wider rounded-xl shadow-md flex items-center justify-center gap-2 transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+            className="h-11 bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-emerald-400/30 hover:border-emerald-400 font-bold text-xs uppercase tracking-wider rounded-xl shadow-md flex items-center justify-center gap-2 transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
           >
             {copied ? <Check size={15} className="text-emerald-400" /> : <Copy size={15} />}
             {copied ? '¡Copiado!' : 'Copiar Imagen'}
