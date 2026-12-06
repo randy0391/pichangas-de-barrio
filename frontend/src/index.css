@@ -2172,3 +2172,174 @@
     font-size: 10px !important;
   }
 }
+
+
+/* ===== Responsive system-wide component rules: every authenticated route ===== */
+.pdb-shell {
+  width: 100%;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+.pdb-shell .pdb-content,
+.pdb-shell .pdb-content > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.pdb-shell .pdb-content h1,
+.pdb-shell .pdb-content h2,
+.pdb-shell .pdb-content h3 {
+  text-wrap: balance;
+}
+.pdb-shell .pdb-content button,
+.pdb-shell .pdb-content [role="button"],
+.pdb-shell .pdb-content a.inline-flex[class*="bg-"],
+.pdb-shell .pdb-content a.flex[class*="bg-"],
+.pdb-shell .pdb-header > div > div > a[title],
+.pdb-shell .pdb-header > div > div > button {
+  border-radius: 8px !important;
+  min-width: 0;
+}
+.pdb-shell .pdb-header a[title="Mi Billetera Digital"],
+.pdb-shell .pdb-header a[title="Ver mi perfil"] {
+  border-radius: 9px !important;
+  background: #111a24 !important;
+  border-color: rgba(148,163,184,.2) !important;
+  box-shadow: none !important;
+}
+.pdb-shell .pdb-header button {
+  border-radius: 8px !important;
+}
+.pdb-shell .pdb-content table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.pdb-shell .pdb-content [class*="overflow-x-auto"],
+.pdb-shell .pdb-content table {
+  max-width: 100%;
+}
+.pdb-shell .pdb-content input,
+.pdb-shell .pdb-content select,
+.pdb-shell .pdb-content textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  border-radius: 8px !important;
+}
+.pdb-shell .pdb-content input[type="checkbox"],
+.pdb-shell .pdb-content input[type="radio"],
+.pdb-shell .pdb-content input[type="file"],
+.pdb-shell .pdb-content input[type="color"],
+.pdb-shell .pdb-content input[type="range"] {
+  width: auto;
+}
+.pdb-shell .pdb-content img,
+.pdb-shell .pdb-content video {
+  max-width: 100%;
+}
+.pdb-shell [role="dialog"] {
+  max-width: min(96vw, 900px);
+  max-height: min(90dvh, 900px);
+  overflow: auto;
+  border-radius: 12px !important;
+}
+.pdb-shell .pdb-content [class*="grid"] > * {
+  min-width: 0;
+}
+.pdb-shell .pdb-content a,
+.pdb-shell .pdb-content button {
+  overflow-wrap: anywhere;
+}
+.pdb-shell .pdb-content button svg,
+.pdb-shell .pdb-content a[role="button"] svg {
+  flex: 0 0 auto;
+}
+.pdb-shell .pdb-content .pdb-dashboard--admin section a.group > div:first-child {
+  border-radius: 9px !important;
+}
+.pdb-shell .pdb-content .pdb-dashboard--player > div:first-child > div:last-child > a {
+  min-width: 0;
+}
+@media (max-width: 1023px) {
+  .pdb-shell .pdb-content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .pdb-shell .pdb-content [class*="grid-cols-4"] {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+@media (max-width: 767px) {
+  .pdb-shell .pdb-content {
+    padding: 12px 10px 96px !important;
+  }
+  .pdb-shell .pdb-content h1 { font-size: clamp(1.25rem,5vw,1.8rem); }
+  .pdb-shell .pdb-content h2 { font-size: clamp(1.05rem,4.3vw,1.45rem); }
+  .pdb-shell .pdb-content button,
+  .pdb-shell .pdb-content [role="button"],
+  .pdb-shell .pdb-content a.inline-flex[class*="bg-"],
+  .pdb-shell .pdb-content a.flex[class*="bg-"] {
+    min-height: 42px;
+    border-radius: 8px !important;
+  }
+  .pdb-shell .pdb-content [class*="grid-cols-4"],
+  .pdb-shell .pdb-content [class*="grid-cols-3"] {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .pdb-shell .pdb-content [class*="grid-cols-2"] {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .pdb-shell .pdb-content [class*="flex-row"] {
+    flex-wrap: wrap;
+  }
+  .pdb-shell .pdb-content table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pdb-shell .pdb-content form [class*="grid-cols-2"],
+  .pdb-shell .pdb-content form [class*="grid-cols-3"],
+  .pdb-shell .pdb-content form [class*="grid-cols-4"] {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .pdb-shell [role="dialog"] {
+    width: calc(100vw - 20px) !important;
+    max-width: calc(100vw - 20px) !important;
+    max-height: calc(100dvh - 24px) !important;
+    margin: 12px auto;
+    border-radius: 10px !important;
+  }
+  .pdb-shell .pdb-mobile-nav > div {
+    height: 64px;
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+  .pdb-shell .pdb-mobile-nav a {
+    min-width: 0;
+    padding: 7px 3px !important;
+    gap: 4px !important;
+    border-radius: 8px !important;
+    font-size: 10px;
+  }
+  .pdb-shell .pdb-mobile-nav a svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+@media (max-width: 380px) {
+  .pdb-shell .pdb-content {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  .pdb-shell .pdb-content [class*="grid-cols-3"],
+  .pdb-shell .pdb-content [class*="grid-cols-4"] {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .pdb-shell .pdb-dashboard--player > div:first-child > div:last-child {
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  }
+  .pdb-shell .pdb-dashboard--player > div:first-child > div:last-child button {
+    font-size: 9px !important;
+  }
+}
