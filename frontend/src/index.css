@@ -2856,3 +2856,44 @@
     gap: 14px !important;
   }
 }
+
+
+/* Remaining authenticated routes: participation history and gallery management detail. */
+.pdb-shell .pdb-content .pdb-premium-page--my-participations,
+.pdb-shell .pdb-content .pdb-premium-page--admin-gallery-detail {
+  color: #f1f5f9;
+}
+.pdb-shell .pdb-content .pdb-premium-page--my-participations article,
+.pdb-shell .pdb-content .pdb-premium-page--my-participations [class*="rounded-3xl"][class*="border"],
+.pdb-shell .pdb-content .pdb-premium-page--admin-gallery-detail > div[class*="rounded-3xl"] {
+  border-color: rgb(148 163 184 / 16%) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 18%);
+}
+.pdb-shell .pdb-content .pdb-premium-page--my-participations button,
+.pdb-shell .pdb-content .pdb-premium-page--admin-gallery-detail button {
+  border-radius: 8px !important;
+  text-align: center;
+  justify-content: center;
+  white-space: normal;
+  line-height: 1.2;
+}
+.pdb-shell .pdb-content .pdb-premium-page--my-participations button > span,
+.pdb-shell .pdb-content .pdb-premium-page--admin-gallery-detail button > span {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.pdb-shell .pdb-content .pdb-premium-page--my-participations button svg,
+.pdb-shell .pdb-content .pdb-premium-page--admin-gallery-detail button svg {
+  flex: 0 0 auto;
+}
+@media (max-width: 767px) {
+  .pdb-shell .pdb-content .pdb-premium-page--my-participations,
+  .pdb-shell .pdb-content .pdb-premium-page--admin-gallery-detail {
+    gap: 14px !important;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--my-participations [class*="rounded-3xl"][class*="border"],
+  .pdb-shell .pdb-content .pdb-premium-page--admin-gallery-detail > div[class*="rounded-3xl"] {
+    padding: 12px !important;
+  }
+}
