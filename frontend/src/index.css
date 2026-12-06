@@ -3245,3 +3245,89 @@
     padding: 8px 11px;
   }
 }
+
+
+/* ===== Player core windows: profile, wallet, matches and gallery ===== */
+.pdb-shell .pdb-content .pdb-premium-page--profile,
+.pdb-shell .pdb-content .pdb-premium-page--wallet,
+.pdb-shell .pdb-content .pdb-premium-page--matches,
+.pdb-shell .pdb-content .pdb-premium-page--match-detail,
+.pdb-shell .pdb-content .pdb-premium-page--gallery {
+  min-width: 0;
+  color: #e8edf5;
+}
+.pdb-shell .pdb-content .pdb-premium-page--profile [class*="rounded-3xl"],
+.pdb-shell .pdb-content .pdb-premium-page--wallet [class*="rounded-3xl"],
+.pdb-shell .pdb-content .pdb-premium-page--matches [class*="rounded-3xl"],
+.pdb-shell .pdb-content .pdb-premium-page--match-detail [class*="rounded-3xl"],
+.pdb-shell .pdb-content .pdb-premium-page--gallery [class*="rounded-3xl"] {
+  border-radius: 12px !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--profile button,
+.pdb-shell .pdb-content .pdb-premium-page--wallet button,
+.pdb-shell .pdb-content .pdb-premium-page--matches button,
+.pdb-shell .pdb-content .pdb-premium-page--match-detail button,
+.pdb-shell .pdb-content .pdb-premium-page--gallery button {
+  border-radius: 8px !important;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.pdb-shell .pdb-content .pdb-premium-page--profile button svg,
+.pdb-shell .pdb-content .pdb-premium-page--wallet button svg,
+.pdb-shell .pdb-content .pdb-premium-page--matches button svg,
+.pdb-shell .pdb-content .pdb-premium-page--match-detail button svg,
+.pdb-shell .pdb-content .pdb-premium-page--gallery button svg {
+  flex: 0 0 auto;
+}
+.pdb-shell .pdb-content .pdb-premium-page--profile input,
+.pdb-shell .pdb-content .pdb-premium-page--profile select,
+.pdb-shell .pdb-content .pdb-premium-page--profile textarea,
+.pdb-shell .pdb-content .pdb-premium-page--wallet input,
+.pdb-shell .pdb-content .pdb-premium-page--wallet select,
+.pdb-shell .pdb-content .pdb-premium-page--wallet textarea {
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 8px !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--wallet table,
+.pdb-shell .pdb-content .pdb-premium-page--matches table,
+.pdb-shell .pdb-content .pdb-premium-page--match-detail table {
+  min-width: 600px;
+}
+.pdb-shell .pdb-content .pdb-premium-page--wallet [class*="overflow-x-auto"],
+.pdb-shell .pdb-content .pdb-premium-page--matches [class*="overflow-x-auto"],
+.pdb-shell .pdb-content .pdb-premium-page--match-detail [class*="overflow-x-auto"] {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 767px) {
+  .pdb-shell .pdb-content .pdb-premium-page--profile,
+  .pdb-shell .pdb-content .pdb-premium-page--wallet,
+  .pdb-shell .pdb-content .pdb-premium-page--matches,
+  .pdb-shell .pdb-content .pdb-premium-page--match-detail,
+  .pdb-shell .pdb-content .pdb-premium-page--gallery {
+    padding: 8px 0 !important;
+    gap: 14px !important;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--profile h1,
+  .pdb-shell .pdb-content .pdb-premium-page--wallet h1,
+  .pdb-shell .pdb-content .pdb-premium-page--matches h1,
+  .pdb-shell .pdb-content .pdb-premium-page--match-detail h1,
+  .pdb-shell .pdb-content .pdb-premium-page--gallery h1 {
+    font-size: clamp(1.45rem, 6vw, 2rem) !important;
+    line-height: 1.15;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--profile button,
+  .pdb-shell .pdb-content .pdb-premium-page--wallet button,
+  .pdb-shell .pdb-content .pdb-premium-page--matches button,
+  .pdb-shell .pdb-content .pdb-premium-page--match-detail button,
+  .pdb-shell .pdb-content .pdb-premium-page--gallery button {
+    min-height: 38px;
+    padding: 8px 11px;
+  }
+}
