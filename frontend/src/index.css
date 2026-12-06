@@ -3407,7 +3407,6 @@
 .pdb-shell .pdb-content .pdb-premium-page--admin-reactivations > div:not(:first-child) {
   min-width: 0;
 }
-.pdb-shell .pdb-content .pdb-premium-page--admin-reactivations > div > div,
 .pdb-shell .pdb-content .pdb-premium-page--admin-reactivations > div[class*="space-y-3"] > div {
   background: linear-gradient(145deg, #111d30, #0b1322) !important;
   border: 1px solid var(--pdb-line) !important;
