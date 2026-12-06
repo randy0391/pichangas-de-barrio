@@ -3331,3 +3331,127 @@
     padding: 8px 11px;
   }
 }
+
+
+/* ===== Visible dark premium surfaces: members, fines and reactivations ===== */
+.pdb-shell .pdb-content .pdb-premium-page--members,
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines,
+.pdb-shell .pdb-content .pdb-premium-page--admin-reactivations {
+  color: #e8edf5;
+  --pdb-panel: #0d1626;
+  --pdb-panel-soft: #111d30;
+  --pdb-line: rgb(148 163 184 / 16%);
+}
+.pdb-shell .pdb-content .pdb-premium-page--members > div:nth-child(2) > div,
+.pdb-shell .pdb-content .pdb-premium-page--members > div:nth-child(3),
+.pdb-shell .pdb-content .pdb-premium-page--members > div:nth-child(4) {
+  background: linear-gradient(145deg, #111d30, #0b1322) !important;
+  border: 1px solid var(--pdb-line) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 20%) !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--members > div:nth-child(2) > div {
+  padding: 16px !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--members > div:nth-child(3) {
+  padding: 14px !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--members > div:nth-child(4) {
+  overflow: hidden;
+}
+.pdb-shell .pdb-content .pdb-premium-page--members table thead {
+  background: #111d30;
+}
+.pdb-shell .pdb-content .pdb-premium-page--members table th {
+  color: #94a3b8 !important;
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.pdb-shell .pdb-content .pdb-premium-page--members table td {
+  color: #dbe5f2;
+  border-color: var(--pdb-line);
+}
+.pdb-shell .pdb-content .pdb-premium-page--members input {
+  background: #080f1c !important;
+  border-color: var(--pdb-line) !important;
+  color: #f8fafc !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--members [class*="bg-white"],
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines [class*="bg-white"] {
+  background-color: var(--pdb-panel) !important;
+  border-color: var(--pdb-line) !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--members [class*="bg-slate-100"],
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines [class*="bg-slate-100"] {
+  background-color: #0a1322 !important;
+  border-color: var(--pdb-line) !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines > div:nth-child(3),
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines > div:nth-child(4),
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines > div:nth-child(5) {
+  background: linear-gradient(145deg, #111d30, #0b1322) !important;
+  border: 1px solid var(--pdb-line) !important;
+  border-radius: 14px !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines > div:nth-child(2) > div {
+  background: linear-gradient(145deg, #111d30, #0b1322) !important;
+  border-color: var(--pdb-line) !important;
+  border-radius: 14px !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines input {
+  background: #080f1c !important;
+  border-color: var(--pdb-line) !important;
+  color: #f8fafc !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-reactivations > div:not(:first-child) {
+  min-width: 0;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-reactivations > div > div,
+.pdb-shell .pdb-content .pdb-premium-page--admin-reactivations > div[class*="space-y-3"] > div {
+  background: linear-gradient(145deg, #111d30, #0b1322) !important;
+  border: 1px solid var(--pdb-line) !important;
+  border-radius: 14px !important;
+  padding: 16px !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--members button,
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines button,
+.pdb-shell .pdb-content .pdb-premium-page--admin-reactivations button {
+  border-radius: 8px !important;
+  min-height: 38px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.pdb-shell .pdb-content .pdb-premium-page--members button svg,
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines button svg,
+.pdb-shell .pdb-content .pdb-premium-page--admin-reactivations button svg {
+  flex: 0 0 auto;
+}
+.pdb-shell .pdb-content .pdb-premium-page--members h1,
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines h1,
+.pdb-shell .pdb-content .pdb-premium-page--admin-reactivations h1 {
+  color: #f8fafc !important;
+}
+@media (max-width: 767px) {
+  .pdb-shell .pdb-content .pdb-premium-page--members,
+  .pdb-shell .pdb-content .pdb-premium-page--admin-fines,
+  .pdb-shell .pdb-content .pdb-premium-page--admin-reactivations {
+    gap: 14px !important;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--members > div:nth-child(2) > div {
+    padding: 12px !important;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--members > div:nth-child(3) {
+    padding: 12px !important;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--members > div:nth-child(4) table {
+    min-width: 680px;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--admin-reactivations > div > div {
+    padding: 13px !important;
+  }
+}
