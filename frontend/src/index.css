@@ -2680,3 +2680,154 @@
     grid-template-columns: minmax(0,1fr) !important;
   }
 }
+
+
+/* Wallet polish: center balance, Yape details and every action label consistently. */
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-main-card,
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-yape-card {
+  border-radius: 14px !important;
+}
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-main-content {
+  text-align: center;
+}
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-main-content > div:first-child,
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-holder,
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-balance {
+  align-items: center !important;
+  justify-content: center !important;
+}
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-balance > div:first-child {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-balance > div:first-child > p:first-child {
+  justify-content: center;
+  flex-wrap: wrap;
+  text-align: center;
+}
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-balance-amount {
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px !important;
+  max-width: 100%;
+}
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-balance-amount span:last-child {
+  font-size: clamp(2.35rem, 10vw, 3.75rem) !important;
+  overflow-wrap: anywhere;
+}
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-balance > div:first-child > p:last-child {
+  max-width: 460px;
+  text-align: center;
+}
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-balance > div:last-child {
+  width: 100%;
+  align-items: center !important;
+}
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-balance > div:last-child > button {
+  min-height: 48px !important;
+  width: min(100%, 260px);
+  justify-content: center !important;
+  text-align: center !important;
+  white-space: normal !important;
+  line-height: 1.2 !important;
+  padding: 10px 14px !important;
+}
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-holder > div {
+  justify-content: center;
+  flex-wrap: wrap;
+  text-align: center;
+}
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-yape-content {
+  align-items: center !important;
+  text-align: center;
+}
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-yape-content > div:first-child {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-yape-content > div:first-child > div:last-child > div:first-child {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-yape-content > div:first-child > div:last-child p {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-yape-number {
+  justify-content: center !important;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 390px;
+  text-align: center;
+}
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-yape-number > div {
+  min-width: 0;
+  text-align: center;
+}
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-yape-number > div p:last-child {
+  font-size: clamp(1.25rem, 6vw, 1.9rem) !important;
+  overflow-wrap: anywhere;
+}
+.pdb-shell .pdb-premium-page--wallet button {
+  justify-content: center !important;
+  text-align: center !important;
+  white-space: normal;
+  line-height: 1.2;
+}
+.pdb-shell .pdb-premium-page--wallet button > span {
+  text-align: center;
+}
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-steps > div {
+  align-items: center !important;
+  text-align: center;
+}
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-steps > div > div:last-child {
+  min-width: 0;
+}
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-steps h4,
+.pdb-shell .pdb-premium-page--wallet .pdb-wallet-steps p {
+  text-align: center;
+}
+@media (max-width: 767px) {
+  .pdb-shell .pdb-premium-page--wallet {
+    gap: 14px !important;
+  }
+  .pdb-shell .pdb-premium-page--wallet .pdb-wallet-main-card {
+    padding: 16px !important;
+  }
+  .pdb-shell .pdb-premium-page--wallet .pdb-wallet-main-content {
+    gap: 16px !important;
+  }
+  .pdb-shell .pdb-premium-page--wallet .pdb-wallet-main-content > div:first-child {
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 12px;
+  }
+  .pdb-shell .pdb-premium-page--wallet .pdb-wallet-balance {
+    gap: 12px !important;
+  }
+  .pdb-shell .pdb-premium-page--wallet .pdb-wallet-holder {
+    gap: 7px !important;
+    padding-top: 12px;
+  }
+  .pdb-shell .pdb-premium-page--wallet .pdb-wallet-yape-card {
+    padding: 14px !important;
+  }
+  .pdb-shell .pdb-premium-page--wallet .pdb-wallet-yape-number {
+    gap: 8px !important;
+    padding: 12px !important;
+  }
+  .pdb-shell .pdb-premium-page--wallet .pdb-wallet-yape-number button {
+    min-height: 42px !important;
+    padding: 8px 12px !important;
+  }
+  .pdb-shell .pdb-premium-page--wallet .pdb-wallet-steps {
+    grid-template-columns: 1fr !important;
+  }
+  .pdb-shell .pdb-premium-page--wallet .pdb-wallet-steps > div {
+    padding: 12px !important;
+  }
+}
