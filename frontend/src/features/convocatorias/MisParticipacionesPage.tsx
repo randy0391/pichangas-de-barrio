@@ -15,7 +15,7 @@ export const MisParticipacionesPage = () => {
     const convs = participaciones as Convocatoria[];
 
     return (
-        <div className="space-y-8">
+        <div className="pdb-premium-page pdb-premium-page--my-participations space-y-8">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                     <h1 className="text-3xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Mis Participaciones</h1>
