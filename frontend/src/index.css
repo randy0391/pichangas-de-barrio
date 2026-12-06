@@ -3014,3 +3014,114 @@
   text-align: center;
   justify-content: center;
 }
+
+
+/* ===== Admin polish: fines and player reactivation ===== */
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines,
+.pdb-shell .pdb-content .pdb-premium-page--admin-reactivations {
+  color: #e8edf5;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines > div,
+.pdb-shell .pdb-content .pdb-premium-page--admin-reactivations > div {
+  min-width: 0;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines h1,
+.pdb-shell .pdb-content .pdb-premium-page--admin-reactivations h1 {
+  color: #f8fafc;
+  letter-spacing: -.035em;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines > div > div[class*="grid"] > div {
+  min-width: 0;
+  padding: 16px !important;
+  border-radius: 12px !important;
+  background: linear-gradient(145deg, rgb(18 25 39 / 98%), rgb(10 15 26 / 98%)) !important;
+  border-color: rgb(148 163 184 / 15%) !important;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 20%);
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines > div > div[class*="grid"] > div > div:first-child {
+  border-radius: 10px !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines > div:nth-of-type(3),
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines > div:nth-of-type(2) {
+  border-radius: 12px !important;
+  border-color: rgb(148 163 184 / 15%) !important;
+  background: rgb(13 19 31 / 96%) !important;
+  box-shadow: 0 14px 34px rgb(0 0 0 / 18%);
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines button,
+.pdb-shell .pdb-content .pdb-premium-page--admin-reactivations button {
+  border-radius: 8px !important;
+  min-height: 38px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines button svg,
+.pdb-shell .pdb-content .pdb-premium-page--admin-reactivations button svg {
+  flex: 0 0 auto;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines > div:nth-of-type(2) button {
+  padding: 8px 12px;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines input,
+.pdb-shell .pdb-content .pdb-premium-page--admin-reactivations input,
+.pdb-shell .pdb-content .pdb-premium-page--admin-reactivations select {
+  border-radius: 8px !important;
+  background-color: #080e19 !important;
+  border-color: rgb(148 163 184 / 20%) !important;
+  color: #f8fafc !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines [class*="rounded-3xl"] {
+  border-radius: 12px !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-reactivations > div[class*="space-y-3"] > div,
+.pdb-shell .pdb-content .pdb-premium-page--admin-reactivations > div > div[class*="rounded-2xl"] {
+  padding: 16px !important;
+  border-radius: 12px !important;
+  border-color: rgb(148 163 184 / 16%) !important;
+  background: linear-gradient(145deg, rgb(18 25 39 / 98%), rgb(10 15 26 / 98%)) !important;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 18%);
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-reactivations p {
+  overflow-wrap: anywhere;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-reactivations [class*="rounded-full"] {
+  border-radius: 6px !important;
+}
+@media (max-width: 767px) {
+  .pdb-shell .pdb-content .pdb-premium-page--admin-fines,
+  .pdb-shell .pdb-content .pdb-premium-page--admin-reactivations {
+    padding: 8px 0 !important;
+    gap: 14px !important;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--admin-fines h1,
+  .pdb-shell .pdb-content .pdb-premium-page--admin-reactivations h1 {
+    font-size: 1.45rem !important;
+    line-height: 1.15;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--admin-fines > div > div[class*="grid"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px !important;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--admin-fines > div > div[class*="grid"] > div {
+    padding: 12px !important;
+    gap: 10px !important;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--admin-fines > div > div[class*="grid"] > div p:nth-child(2) {
+    font-size: 1.15rem !important;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--admin-fines > div:nth-of-type(2) {
+    padding: 12px !important;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--admin-reactivations > div[class*="space-y-3"] > div {
+    padding: 13px !important;
+  }
+}
+@media (max-width: 380px) {
+  .pdb-shell .pdb-content .pdb-premium-page--admin-fines > div > div[class*="grid"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
