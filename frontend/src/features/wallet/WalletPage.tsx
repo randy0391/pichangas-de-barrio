@@ -322,7 +322,7 @@ export const WalletPage = () => {
       <motion.div
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="relative bg-gradient-to-br from-[#111827] via-[#0d1422] to-[#080d18] rounded-3xl p-6 sm:p-8 border border-slate-700/80 shadow-2xl shadow-black/30 overflow-hidden group"
+        className="pdb-wallet-main-card relative bg-gradient-to-br from-[#111827] via-[#0d1422] to-[#080d18] rounded-3xl p-6 sm:p-8 border border-slate-700/80 shadow-2xl shadow-black/30 overflow-hidden group"
       >
         {/* Glow & Patterns */}
         <div className="absolute top-0 right-0 w-80 h-80 bg-[#A5E900]/15 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/2 group-hover:bg-[#A5E900]/25 transition-all duration-700"></div>
@@ -331,7 +331,7 @@ export const WalletPage = () => {
         {/* Subtle geometric line pattern */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:28px_28px] opacity-40 pointer-events-none"></div>
 
-        <div className="relative z-10 space-y-6">
+        <div className="pdb-wallet-main-content relative z-10 space-y-6">
           {/* Card Top: Branding & Chip */}
           <div className="flex items-center justify-between border-b border-slate-800/80 pb-4">
             <div className="flex items-center gap-2.5">
@@ -357,13 +357,13 @@ export const WalletPage = () => {
           </div>
 
           {/* Card Middle: Available Balance */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="pdb-wallet-balance flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1 flex items-center gap-1.5">
                 <CreditCard className="h-3.5 w-3.5 text-lime-400" />
                 <span>Saldo Disponible para Pichangas</span>
               </p>
-              <div className="flex items-baseline gap-2">
+              <div className="pdb-wallet-balance-amount flex items-baseline gap-2">
                 <span className="text-2xl sm:text-3xl font-black text-slate-400">S/</span>
                 <span className={`text-5xl sm:text-6xl font-black tracking-tight ${balance > 0 ? 'text-lime-400 drop-shadow-[0_0_20px_rgba(163,230,53,0.3)]' : balance < 0 ? 'text-rose-400' : 'text-white'}`}>
                   {balance.toFixed(2)}
@@ -387,7 +387,7 @@ export const WalletPage = () => {
           </div>
 
           {/* Card Bottom: Member Name & Card Identifier */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-3 border-t border-slate-800/80 text-xs">
+          <div className="pdb-wallet-holder flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-3 border-t border-slate-800/80 text-xs">
             <div className="flex items-center gap-2">
               <span className="text-slate-400 font-semibold uppercase">Titular:</span>
               <span className="font-black text-white uppercase tracking-wider">{user?.name || 'Jugador Pichangas'}</span>
@@ -408,10 +408,10 @@ export const WalletPage = () => {
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-gradient-to-r from-purple-950/80 via-slate-900 to-purple-950/40 rounded-2xl p-5 border border-purple-500/40 shadow-xl relative overflow-hidden"
+        className="pdb-wallet-yape-card bg-gradient-to-r from-purple-950/80 via-slate-900 to-purple-950/40 rounded-2xl p-5 border border-purple-500/40 shadow-xl relative overflow-hidden"
       >
         <div className="absolute top-0 right-0 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 relative z-10">
+        <div className="pdb-wallet-yape-content flex flex-col md:flex-row items-start md:items-center justify-between gap-4 relative z-10">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-2xl bg-[#742284] border border-purple-300/40 flex items-center justify-center shrink-0 shadow-lg shadow-purple-950/50">
               <span className="text-2xl font-black text-white">Y</span>
@@ -430,7 +430,7 @@ export const WalletPage = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 bg-slate-950/90 px-4 py-3 rounded-2xl border border-purple-500/40 w-full md:w-auto justify-between md:justify-start shadow-inner">
+          <div className="pdb-wallet-yape-number flex items-center gap-3 bg-slate-950/90 px-4 py-3 rounded-2xl border border-purple-500/40 w-full md:w-auto justify-between md:justify-start shadow-inner">
             <div>
               <p className="text-[10px] uppercase font-bold text-purple-300 tracking-wider">Número de Celular Oficial</p>
               <p className="text-2xl sm:text-3xl font-black font-mono text-white tracking-wider">960 735 653</p>
@@ -462,7 +462,7 @@ export const WalletPage = () => {
       </motion.div>
 
       {/* 3 Step Guide (How it works) */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div className="pdb-wallet-steps grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 flex items-start gap-3">
           <div className="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/30 flex items-center justify-center font-black text-sm shrink-0">
             1
