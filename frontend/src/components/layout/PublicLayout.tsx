@@ -7,7 +7,7 @@ export const PublicLayout = () => {
   const isHome = location.pathname === '/';
 
   return (
-    <div className="min-h-screen flex flex-col font-sans relative">
+    <div className="pdb-public-shell min-h-screen flex flex-col font-sans relative">
       {/* Reliable CSS Background (No external images to fail) */}
       <div className="fixed inset-0 z-[-1] bg-[#070b14] overflow-hidden">
         {/* Subtle pitch/tactical grid */}
