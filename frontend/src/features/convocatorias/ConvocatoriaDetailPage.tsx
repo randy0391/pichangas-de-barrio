@@ -176,7 +176,7 @@ export const ConvocatoriaDetailPage = () => {
 
     const teamColors = [
         { label: 'Equipo Rojo', bg: 'from-rose-600 to-red-500', border: 'border-red-500/40', badge: 'bg-red-500/20 text-red-300' },
-        { label: 'Equipo Azul', bg: 'from-blue-600 to-cyan-500', border: 'border-blue-500/40', badge: 'bg-blue-500/20 text-blue-300' },
+        { label: 'Equipo Azul', bg: 'from-blue-600 to-emerald-500', border: 'border-blue-500/40', badge: 'bg-blue-500/20 text-blue-300' },
         { label: 'Equipo Verde', bg: 'from-emerald-600 to-teal-500', border: 'border-emerald-500/40', badge: 'bg-emerald-500/20 text-emerald-300' },
         { label: 'Equipo Naranja', bg: 'from-amber-600 to-orange-500', border: 'border-orange-500/40', badge: 'bg-orange-500/20 text-orange-300' },
         { label: 'Equipo Morado', bg: 'from-purple-600 to-indigo-500', border: 'border-purple-500/40', badge: 'bg-purple-500/20 text-purple-300' },
@@ -326,7 +326,7 @@ export const ConvocatoriaDetailPage = () => {
                         </div>
 
                         <div className="bg-slate-900/90 border border-slate-800 p-3.5 rounded-2xl flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-xl bg-[#F00091]/15 text-[#F00091] flex items-center justify-center shrink-0">
+                            <div className="w-10 h-10 rounded-xl bg-[#A5E900]/15 text-[#A5E900] flex items-center justify-center shrink-0">
                                 <Clock size={20} />
                             </div>
                             <div className="min-w-0">
@@ -381,7 +381,7 @@ export const ConvocatoriaDetailPage = () => {
                         </div>
 
                         <div className="flex flex-wrap items-center justify-between text-[11px] text-slate-400 pt-1">
-                            <span>🧤 Arqueros: <strong className="text-[#F00091]">{porterosActuales}/{porterosMax}</strong></span>
+                            <span>🧤 Arqueros: <strong className="text-[#A5E900]">{porterosActuales}/{porterosMax}</strong></span>
                             <span>⚽ Jugadores de campo: <strong className="text-emerald-400">{jugadoresActuales}/{jugadoresMax}</strong></span>
                         </div>
                     </div>
@@ -509,7 +509,7 @@ export const ConvocatoriaDetailPage = () => {
                     ) : cupoLleno ? (
                         /* Caso 3: Cupo lleno */
                         <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-2xl p-6 text-center">
-                            <p className="text-amber-700 dark:text-[#F00091] font-black text-base">
+                            <p className="text-amber-700 dark:text-[#A5E900] font-black text-base">
                                 ⚠️ El cupo para este partido está completo ({c.max_players} jugadores).
                             </p>
                             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -579,13 +579,13 @@ export const ConvocatoriaDetailPage = () => {
                                             porterosLlenos
                                                 ? 'border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900/60 opacity-60 cursor-not-allowed'
                                                 : selectedRole === 'portero'
-                                                    ? 'border-[#F00091] bg-[#F00091]/10 text-amber-600 dark:text-[#F00091] shadow-[0_0_20px_rgba(250,204,21,0.15)] ring-2 ring-amber-400/20'
+                                                    ? 'border-[#A5E900] bg-[#A5E900]/10 text-amber-600 dark:text-[#A5E900] shadow-[0_0_20px_rgba(250,204,21,0.15)] ring-2 ring-amber-400/20'
                                                     : 'border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/40 text-slate-600 dark:text-slate-400 hover:border-slate-400 dark:hover:border-slate-600'
                                         }`}
                                     >
                                         <div className="flex items-center gap-4">
                                             <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-2xl transition-transform group-hover:scale-110 ${
-                                                selectedRole === 'portero' && !porterosLlenos ? 'bg-[#F00091] text-slate-950 shadow-md' : 'bg-slate-200 dark:bg-slate-700'
+                                                selectedRole === 'portero' && !porterosLlenos ? 'bg-[#A5E900] text-slate-950 shadow-md' : 'bg-slate-200 dark:bg-slate-700'
                                             }`}>
                                                 🧤
                                             </div>
@@ -601,14 +601,14 @@ export const ConvocatoriaDetailPage = () => {
                                                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                                                     Defensa del arco (1 por equipo)
                                                 </p>
-                                                <span className={`inline-block mt-1 text-[10px] font-bold uppercase ${porterosLlenos ? 'text-red-500 font-extrabold' : 'text-amber-600 dark:text-[#F00091]'}`}>
+                                                <span className={`inline-block mt-1 text-[10px] font-bold uppercase ${porterosLlenos ? 'text-red-500 font-extrabold' : 'text-amber-600 dark:text-[#A5E900]'}`}>
                                                     {porterosLlenos ? `CUPOS COMPLETOS (${porterosMax}/${porterosMax})` : `${porterosActuales}/${porterosMax} disponibles`}
                                                 </span>
                                             </div>
                                         </div>
 
                                         <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
-                                            selectedRole === 'portero' && !porterosLlenos ? 'border-[#F00091] bg-[#F00091] text-slate-950' : 'border-slate-300 dark:border-slate-600'
+                                            selectedRole === 'portero' && !porterosLlenos ? 'border-[#A5E900] bg-[#A5E900] text-slate-950' : 'border-slate-300 dark:border-slate-600'
                                         }`}>
                                             {selectedRole === 'portero' && !porterosLlenos && <Check size={14} className="stroke-[3]" />}
                                         </div>
@@ -680,7 +680,7 @@ export const ConvocatoriaDetailPage = () => {
                                             disabled={true} 
                                             className="w-full h-14 bg-slate-800 text-slate-400 font-black uppercase tracking-wider rounded-2xl border border-slate-700 text-sm flex items-center justify-center gap-2 cursor-not-allowed"
                                         >
-                                            <AlertCircle size={20} className="text-[#F00091]" />
+                                            <AlertCircle size={20} className="text-[#A5E900]" />
                                             {selectedRole === 'portero' 
                                                 ? `Cupos de Arquero Llenos (${porterosMax}/${porterosMax})` 
                                                 : `Cupos de Jugador de Campo Llenos (${jugadoresMax}/${jugadoresMax})`
@@ -1102,13 +1102,13 @@ export const ConvocatoriaDetailPage = () => {
                                                         onClick={() => p.user && setSelectedPlayerCard(p)}
                                                         className={`flex items-center justify-between p-3 rounded-2xl border transition-all cursor-pointer hover:scale-[1.01] ${
                                                             isMe 
-                                                                ? 'bg-[#F00091]/15 border-[#F00091]/40 shadow-sm' 
-                                                                : 'bg-[#F00091]/5 dark:bg-[#F00091]/10 border-[#F00091]/20 hover:border-[#F00091]'
+                                                                ? 'bg-[#A5E900]/15 border-[#A5E900]/40 shadow-sm' 
+                                                                : 'bg-[#A5E900]/5 dark:bg-[#A5E900]/10 border-[#A5E900]/20 hover:border-[#A5E900]'
                                                         }`}
                                                         title="Clic para ver Carta FUT 3D"
                                                     >
                                                         <div className="flex items-center gap-3 min-w-0">
-                                                            <div className="w-10 h-10 rounded-xl bg-[#F00091] text-slate-950 flex items-center justify-center font-black text-base shrink-0 shadow-sm">
+                                                            <div className="w-10 h-10 rounded-xl bg-[#A5E900] text-slate-950 flex items-center justify-center font-black text-base shrink-0 shadow-sm">
                                                                 🧤
                                                             </div>
                                                             <div className="min-w-0">
@@ -1117,7 +1117,7 @@ export const ConvocatoriaDetailPage = () => {
                                                                         {pName}
                                                                     </span>
                                                                     {p.user?.nickname && (
-                                                                        <span className="text-xs text-amber-600 dark:text-[#F00091] font-bold">
+                                                                        <span className="text-xs text-amber-600 dark:text-[#A5E900] font-bold">
                                                                             "{p.user.nickname}"
                                                                         </span>
                                                                     )}
@@ -1127,7 +1127,7 @@ export const ConvocatoriaDetailPage = () => {
                                                                         </span>
                                                                     )}
                                                                 </div>
-                                                                <span className="text-[11px] font-black text-amber-600 dark:text-[#F00091] uppercase tracking-wider block">
+                                                                <span className="text-[11px] font-black text-amber-600 dark:text-[#A5E900] uppercase tracking-wider block">
                                                                     Arquero Titular
                                                                 </span>
                                                             </div>
@@ -1359,7 +1359,7 @@ export const ConvocatoriaDetailPage = () => {
                                                     isMe 
                                                         ? 'bg-emerald-500/10 border-emerald-500/40 shadow-sm' 
                                                         : isGoalkeeper 
-                                                            ? 'bg-[#F00091]/5 dark:bg-[#F00091]/10 border-[#F00091]/30 hover:border-[#F00091]' 
+                                                            ? 'bg-[#A5E900]/5 dark:bg-[#A5E900]/10 border-[#A5E900]/30 hover:border-[#A5E900]' 
                                                             : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-800 hover:border-[#A5E900]/50'
                                                 }`}
                                                 title="Clic para ver Carta FUT 3D"
@@ -1369,7 +1369,7 @@ export const ConvocatoriaDetailPage = () => {
                                                     <div className="relative shrink-0">
                                                         <div className={`w-11 h-11 rounded-2xl flex items-center justify-center font-black text-sm border ${
                                                             isGoalkeeper 
-                                                                ? 'bg-[#F00091] text-slate-950 border-amber-300 shadow-sm' 
+                                                                ? 'bg-[#A5E900] text-slate-950 border-amber-300 shadow-sm' 
                                                                 : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600'
                                                         }`}>
                                                             {p.user?.avatar ? (
@@ -1409,7 +1409,7 @@ export const ConvocatoriaDetailPage = () => {
                                                         <div className="mt-1 flex items-center gap-2">
                                                             <span className={`inline-flex items-center gap-1 text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${
                                                                 isGoalkeeper 
-                                                                    ? 'bg-[#F00091]/20 text-amber-600 dark:text-[#F00091]' 
+                                                                    ? 'bg-[#A5E900]/20 text-amber-600 dark:text-[#A5E900]' 
                                                                     : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
                                                             }`}>
                                                                 {isGoalkeeper ? '🧤 Arquero' : '⚽ Jugador'}
