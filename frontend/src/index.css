@@ -2657,3 +2657,26 @@
     min-height: 76px !important;
   }
 }
+
+
+/* Metric and summary cards: two-up layout on phones to avoid tall pages. */
+@media (max-width: 767px) {
+  .pdb-shell .pdb-content div[class*="grid-cols-1"]:has(> div[class*="rounded-3xl"][class*="border"][class*="p-5"]),
+  .pdb-shell .pdb-content div[class*="grid-cols-1"]:has(> div[class*="rounded-2xl"][class*="border"][class*="p-4"]),
+  .pdb-shell .pdb-content div[class*="grid-cols-2"]:has(> div[class*="rounded-3xl"][class*="border"][class*="p-5"]),
+  .pdb-shell .pdb-content div[class*="grid-cols-2"]:has(> div[class*="rounded-2xl"][class*="border"][class*="p-4"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+  }
+  .pdb-shell .pdb-content div[class*="grid-cols-1"]:has(> div[class*="rounded-3xl"][class*="border"][class*="p-5"]) > div,
+  .pdb-shell .pdb-content div[class*="grid-cols-1"]:has(> div[class*="rounded-2xl"][class*="border"][class*="p-4"]) > div,
+  .pdb-shell .pdb-content div[class*="grid-cols-2"]:has(> div[class*="rounded-3xl"][class*="border"][class*="p-5"]) > div,
+  .pdb-shell .pdb-content div[class*="grid-cols-2"]:has(> div[class*="rounded-2xl"][class*="border"][class*="p-4"]) > div {
+    min-width: 0;
+    padding: 11px !important;
+  }
+  .pdb-shell .pdb-content form div[class*="grid-cols-1"],
+  .pdb-shell .pdb-content form div[class*="grid-cols-2"] {
+    grid-template-columns: minmax(0,1fr) !important;
+  }
+}
