@@ -3454,3 +3454,99 @@
     padding: 13px !important;
   }
 }
+
+
+/* ===== Explicit component hooks: admin members, fines and reactivations ===== */
+.pdb-shell .pdb-content .pdb-premium-page--members .pdb-admin-members-summary,
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines .pdb-admin-fines-summary {
+  display: grid;
+  gap: 12px;
+}
+.pdb-shell .pdb-content .pdb-premium-page--members .pdb-admin-members-summary > div,
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines .pdb-admin-fines-summary > div {
+  min-width: 0;
+  padding: 16px !important;
+  background: linear-gradient(145deg, #142238 0%, #0b1423 100%) !important;
+  border: 1px solid rgb(165 233 0 / 19%) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 22%), inset 0 1px rgb(255 255 255 / 3%) !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--members .pdb-admin-members-filters,
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines .pdb-admin-fines-filters {
+  background: linear-gradient(145deg, #101c2e, #0a1321) !important;
+  border: 1px solid rgb(148 163 184 / 18%) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 20%) !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--members .pdb-admin-members-table {
+  background: #0b1422 !important;
+  border: 1px solid rgb(148 163 184 / 18%) !important;
+  border-radius: 12px !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--members .pdb-admin-members-table thead tr {
+  background: #142238 !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--members .pdb-admin-members-table tbody tr {
+  background: #0b1422;
+}
+.pdb-shell .pdb-content .pdb-premium-page--members .pdb-admin-members-table tbody tr:hover {
+  background: #142238 !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines .pdb-admin-fine-card {
+  background: linear-gradient(145deg, #142238 0%, #0b1423 100%) !important;
+  border-color: rgb(148 163 184 / 20%) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 22%) !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines .pdb-admin-fines-list > div {
+  min-width: 0;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-reactivations .pdb-admin-reactivation-card {
+  background: linear-gradient(145deg, #142238 0%, #0b1423 100%) !important;
+  border: 1px solid rgb(165 233 0 / 20%) !important;
+  border-radius: 12px !important;
+  padding: 18px !important;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 22%) !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--members .pdb-admin-members-header h1,
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines .pdb-admin-fines-header h1,
+.pdb-shell .pdb-content .pdb-premium-page--admin-reactivations h1 {
+  color: #f8fafc !important;
+  letter-spacing: -.035em;
+}
+.pdb-shell .pdb-content .pdb-premium-page--members .pdb-admin-members-header p,
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines .pdb-admin-fines-header p {
+  color: #9eacc0 !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--members button,
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines button,
+.pdb-shell .pdb-content .pdb-premium-page--admin-reactivations button {
+  border-radius: 8px !important;
+  min-height: 38px;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  white-space: normal;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  .pdb-shell .pdb-content .pdb-premium-page--members .pdb-admin-members-summary,
+  .pdb-shell .pdb-content .pdb-premium-page--admin-fines .pdb-admin-fines-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--members .pdb-admin-members-summary > div,
+  .pdb-shell .pdb-content .pdb-premium-page--admin-fines .pdb-admin-fines-summary > div {
+    padding: 12px !important;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--members .pdb-admin-members-table {
+    overflow-x: auto;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--members .pdb-admin-members-table table {
+    min-width: 680px;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--admin-reactivations .pdb-admin-reactivation-card {
+    padding: 13px !important;
+  }
+}
