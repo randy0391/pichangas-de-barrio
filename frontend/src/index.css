@@ -2705,3 +2705,154 @@
     padding: 12px !important;
   }
 }
+
+
+/* ===== Section-by-section finish: admin tools, community and content ===== */
+.pdb-shell .pdb-content .pdb-premium-page {
+  --pdb-accent: #a5e900;
+  --pdb-accent-2: #10b981;
+  color: #f1f5f9;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets,
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines,
+.pdb-shell .pdb-content .pdb-premium-page--admin-events,
+.pdb-shell .pdb-content .pdb-premium-page--admin-galleries,
+.pdb-shell .pdb-content .pdb-premium-page--admin-posts,
+.pdb-shell .pdb-content .pdb-premium-page--admin-reactivations,
+.pdb-shell .pdb-content .pdb-premium-page--history {
+  --pdb-accent: #a5e900;
+  --pdb-accent-2: #10b981;
+}
+.pdb-shell .pdb-content .pdb-premium-page--community,
+.pdb-shell .pdb-content .pdb-premium-page--events,
+.pdb-shell .pdb-content .pdb-premium-page--gallery,
+.pdb-shell .pdb-content .pdb-premium-page--gallery-detail,
+.pdb-shell .pdb-content .pdb-premium-page--news,
+.pdb-shell .pdb-content .pdb-premium-page--news-detail,
+.pdb-shell .pdb-content .pdb-premium-page--profile,
+.pdb-shell .pdb-content .pdb-premium-page--my-fines {
+  --pdb-accent: #a5e900;
+  --pdb-accent-2: #10b981;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets [class*="border-fuchsia"],
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets [class*="border-cyan"] {
+  border-color: rgb(165 233 0 / 22%) !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets [class*="text-fuchsia"],
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets [class*="text-cyan"] {
+  color: #a5e900 !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets [class*="bg-fuchsia"],
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets [class*="bg-cyan"] {
+  background-color: rgb(165 233 0 / 10%) !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets [class*="from-fuchsia"],
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets [class*="to-fuchsia"] {
+  --tw-gradient-from: #365314 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(54 83 20 / 0%) var(--tw-gradient-to-position) !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets [class*="rounded-2xl"][class*="border"],
+.pdb-shell .pdb-content .pdb-premium-page--admin-fines [class*="rounded-3xl"][class*="border"],
+.pdb-shell .pdb-content .pdb-premium-page--admin-events [class*="rounded-2xl"][class*="border"],
+.pdb-shell .pdb-content .pdb-premium-page--admin-galleries [class*="rounded-2xl"][class*="border"],
+.pdb-shell .pdb-content .pdb-premium-page--admin-posts [class*="rounded-2xl"][class*="border"],
+.pdb-shell .pdb-content .pdb-premium-page--admin-reactivations [class*="rounded-2xl"][class*="border"],
+.pdb-shell .pdb-content .pdb-premium-page--history [class*="rounded-2xl"][class*="border"],
+.pdb-shell .pdb-content .pdb-premium-page--community [class*="rounded-3xl"][class*="border"],
+.pdb-shell .pdb-content .pdb-premium-page--events [class*="rounded-3xl"][class*="border"],
+.pdb-shell .pdb-content .pdb-premium-page--news [class*="rounded-3xl"][class*="border"] {
+  border-color: rgb(148 163 184 / 16%);
+  border-radius: 12px !important;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 18%);
+}
+.pdb-shell .pdb-content .pdb-premium-page--community [class*="from-[#F00091]"],
+.pdb-shell .pdb-content .pdb-premium-page--community [class*="via-[#00C9E8]"] {
+  --tw-gradient-from: #84cc16 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(132 204 22 / 0%) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), #10b981, var(--tw-gradient-to) !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page button,
+.pdb-shell .pdb-content .pdb-premium-page [role="button"] {
+  border-radius: 8px !important;
+  min-width: 0;
+  max-width: 100%;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.2;
+}
+.pdb-shell .pdb-content .pdb-premium-page button > span,
+.pdb-shell .pdb-content .pdb-premium-page [role="button"] > span {
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.pdb-shell .pdb-content .pdb-premium-page button svg,
+.pdb-shell .pdb-content .pdb-premium-page [role="button"] svg {
+  flex: 0 0 auto;
+}
+.pdb-shell .pdb-content .pdb-premium-page table {
+  border-color: rgb(148 163 184 / 15%);
+}
+.pdb-shell .pdb-content .pdb-premium-page th {
+  color: #a3b2c6;
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.pdb-shell .pdb-content .pdb-premium-page td {
+  vertical-align: middle;
+}
+.pdb-shell .pdb-content .pdb-premium-page input,
+.pdb-shell .pdb-content .pdb-premium-page select,
+.pdb-shell .pdb-content .pdb-premium-page textarea {
+  border-radius: 8px !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page .flex.flex-wrap.gap-2,
+.pdb-shell .pdb-content .pdb-premium-page .flex.flex-wrap.items-center {
+  gap: 8px;
+}
+@media (max-width: 767px) {
+  .pdb-shell .pdb-content .pdb-premium-page--admin-wallets,
+  .pdb-shell .pdb-content .pdb-premium-page--admin-fines,
+  .pdb-shell .pdb-content .pdb-premium-page--admin-events,
+  .pdb-shell .pdb-content .pdb-premium-page--admin-galleries,
+  .pdb-shell .pdb-content .pdb-premium-page--admin-posts,
+  .pdb-shell .pdb-content .pdb-premium-page--admin-reactivations,
+  .pdb-shell .pdb-content .pdb-premium-page--history,
+  .pdb-shell .pdb-content .pdb-premium-page--community,
+  .pdb-shell .pdb-content .pdb-premium-page--events,
+  .pdb-shell .pdb-content .pdb-premium-page--gallery,
+  .pdb-shell .pdb-content .pdb-premium-page--gallery-detail,
+  .pdb-shell .pdb-content .pdb-premium-page--news,
+  .pdb-shell .pdb-content .pdb-premium-page--news-detail,
+  .pdb-shell .pdb-content .pdb-premium-page--profile,
+  .pdb-shell .pdb-content .pdb-premium-page--my-fines {
+    gap: 16px !important;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--admin-wallets [class*="rounded-2xl"][class*="border"],
+  .pdb-shell .pdb-content .pdb-premium-page--admin-fines [class*="rounded-3xl"][class*="border"],
+  .pdb-shell .pdb-content .pdb-premium-page--admin-events [class*="rounded-2xl"][class*="border"],
+  .pdb-shell .pdb-content .pdb-premium-page--admin-galleries [class*="rounded-2xl"][class*="border"],
+  .pdb-shell .pdb-content .pdb-premium-page--admin-posts [class*="rounded-2xl"][class*="border"],
+  .pdb-shell .pdb-content .pdb-premium-page--admin-reactivations [class*="rounded-2xl"][class*="border"],
+  .pdb-shell .pdb-content .pdb-premium-page--history [class*="rounded-2xl"][class*="border"] {
+    padding: 12px !important;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--admin-wallets .flex.flex-wrap.items-center,
+  .pdb-shell .pdb-content .pdb-premium-page--admin-fines .flex.flex-wrap.items-center,
+  .pdb-shell .pdb-content .pdb-premium-page--admin-members .flex.flex-wrap.items-center,
+  .pdb-shell .pdb-content .pdb-premium-page--history .flex.flex-wrap.items-center {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--community > div[class*="grid"],
+  .pdb-shell .pdb-content .pdb-premium-page--gallery > div[class*="grid"] {
+    gap: 12px !important;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--news > div[class*="grid"],
+  .pdb-shell .pdb-content .pdb-premium-page--events > div[class*="grid"] {
+    gap: 14px !important;
+  }
+}
