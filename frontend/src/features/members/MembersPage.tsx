@@ -40,9 +40,9 @@ export const MembersPage = () => {
             <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="relative isolate flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-8 overflow-hidden rounded-[2rem] border border-white/10 bg-[#080D1B] p-6 shadow-2xl shadow-black/20 sm:p-8">
                 <div>
                     <h1 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white uppercase tracking-tight mb-2">
-                        Plantel <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F00091] via-[#00C9E8] to-[#A5E900]">Oficial</span>
+                        Plantel <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#A5E900] via-[#10B981] to-[#A5E900]">Oficial</span>
                     </h1>
-                    <p className="text-slate-400 font-medium">Conoce a los jugadores que sudan la camiseta.</p><div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#00C9E8]/25 bg-[#00C9E8]/10 px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-[#58E5F5]"><Sparkles size={12} /> Comunidad Pichangas de Barrio</div>
+                    <p className="text-slate-400 font-medium">Conoce a los jugadores que sudan la camiseta.</p><div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#10B981]/25 bg-[#10B981]/10 px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-[#34D399]"><Sparkles size={12} /> Comunidad Pichangas de Barrio</div>
                 </div>
                 
                 <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
@@ -52,13 +52,13 @@ export const MembersPage = () => {
                             placeholder="Buscar jugador..." 
                             value={search} 
                             onChange={e => setSearch(e.target.value)} 
-                            className="pl-10 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder:text-slate-400 h-12 rounded-xl focus-visible:ring-[#00C9E8]"
+                            className="pl-10 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder:text-slate-400 h-12 rounded-xl focus-visible:ring-[#10B981]"
                         />
                     </div>
                     <div className="relative">
                         <Shield className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
                         <select 
-                            className="w-full sm:w-48 pl-10 pr-4 h-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-900 dark:text-white font-medium focus:outline-none focus:ring-2 focus:ring-[#00C9E8] appearance-none cursor-pointer"
+                            className="w-full sm:w-48 pl-10 pr-4 h-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-900 dark:text-white font-medium focus:outline-none focus:ring-2 focus:ring-[#10B981] appearance-none cursor-pointer"
                             value={position} 
                             onChange={e => setPosition(e.target.value)}
                         >
@@ -87,7 +87,7 @@ export const MembersPage = () => {
                             title="Clic para ver Carta FUT 3D"
                         >
                             {/* Glowing border effect on hover */}
-                            <div className="absolute inset-0 bg-gradient-to-br from-[#F00091] via-[#00C9E8] to-[#A5E900] opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl"></div>
+                            <div className="absolute inset-0 bg-gradient-to-br from-[#A5E900] via-[#10B981] to-[#A5E900] opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl"></div>
                             
                             <div className="relative h-full bg-slate-50 dark:bg-[#0b1221] rounded-[1.4rem] p-6 flex flex-col items-center text-center z-10 border border-slate-200 dark:border-slate-800 group-hover:border-transparent">
                                 
@@ -103,7 +103,7 @@ export const MembersPage = () => {
 
                                 {/* Avatar */}
                                 <div className="mt-8 mb-4 relative">
-                                    <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-slate-200 dark:border-slate-800 group-hover:border-[#00C9E8] transition-colors bg-slate-200 dark:bg-slate-800 flex items-center justify-center shrink-0 aspect-square">
+                                    <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-slate-200 dark:border-slate-800 group-hover:border-[#10B981] transition-colors bg-slate-200 dark:bg-slate-800 flex items-center justify-center shrink-0 aspect-square">
                                         {m.avatar ? (
                                             <img loading="lazy" src={m.avatar} alt={m.name} className="w-full h-full object-cover shrink-0" />
                                         ) : (
@@ -125,7 +125,7 @@ export const MembersPage = () => {
                                     </p>
                                 )}
 
-                                <span className="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F00091]/10 border border-[#F00091]/25 text-[#F00091] text-[10px] font-black uppercase tracking-wider group-hover:bg-[#F00091] group-hover:text-white transition-all">
+                                <span className="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#A5E900]/10 border border-[#A5E900]/25 text-[#A5E900] text-[10px] font-black uppercase tracking-wider group-hover:bg-[#A5E900] group-hover:text-white transition-all">
                                     <Sparkles size={11} /> Ver Carta FUT 3D
                                 </span>
                             </div>
