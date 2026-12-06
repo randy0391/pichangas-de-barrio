@@ -174,7 +174,7 @@ export const DashboardLayout = ({ children, isAdmin = false }: { children?: Reac
   return (
     <div className="pdb-shell min-h-screen flex flex-col bg-slate-950 font-sans antialiased selection:bg-lime-400 selection:text-slate-950">
       {/* ===== Top Header Bar ===== */}
-      <header className="pdb-header fixed top-0 left-0 right-0 z-50 bg-[#080d19]/95 backdrop-blur-xl border-b border-cyan-400/15 shadow-lg shadow-black/20 h-16">
+      <header className="pdb-header fixed top-0 left-0 right-0 z-50 bg-[#080d19]/95 backdrop-blur-xl border-b border-lime-400/15 shadow-lg shadow-black/20 h-16">
         <div className="flex items-center justify-between h-full px-3.5 sm:px-6">
           {/* Left: Brand Logo + Club Name */}
           <Link 
@@ -279,7 +279,7 @@ export const DashboardLayout = ({ children, isAdmin = false }: { children?: Reac
       {mobileMenuOpen && (
         <div className="pdb-mobile-menu md:hidden fixed inset-0 z-40 pt-16">
           <div className="absolute inset-0 bg-black/75 backdrop-blur-md" onClick={() => setMobileMenuOpen(false)}></div>
-          <div className="pdb-mobile-menu-panel absolute left-0 top-16 bottom-0 w-[min(88vw,360px)] bg-[#080d19] border-r border-cyan-400/20 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden shadow-2xl">
+          <div className="pdb-mobile-menu-panel absolute left-0 top-16 bottom-0 w-[min(88vw,360px)] bg-[#080d19] border-r border-lime-400/20 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden shadow-2xl">
             <div className="p-4 space-y-4">
               {/* Mobile User Profile Card */}
               <Link
@@ -381,14 +381,14 @@ export const DashboardLayout = ({ children, isAdmin = false }: { children?: Reac
         {/* ===== Desktop Sidebar ===== */}
         <aside
           onMouseLeave={() => setSidebarExpandedAll(false)}
-          className={cn("pdb-sidebar bg-[#080d19] border-r border-cyan-400/15 hidden md:flex flex-col shrink-0 fixed top-16 bottom-0 left-0 z-30 overflow-y-auto overflow-x-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-all duration-300", sidebarExpandedAll ? "w-64" : "w-[84px]")}
+          className={cn("pdb-sidebar bg-[#080d19] border-r border-lime-400/15 hidden md:flex flex-col shrink-0 fixed top-16 bottom-0 left-0 z-30 overflow-y-auto overflow-x-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-all duration-300", sidebarExpandedAll ? "w-64" : "w-[84px]")}
         >
           <div className={cn("py-3 flex-grow", sidebarExpandedAll ? "px-3.5" : "px-2")}>
             <div className={cn("flex mb-4", sidebarExpandedAll ? "justify-end" : "justify-center")}>
               <button
                 type="button"
                 onClick={() => setSidebarExpandedAll(true)}
-                className="h-10 w-10 flex items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-300 hover:bg-cyan-400/20 hover:border-cyan-300/50 transition-all"
+                className="h-10 w-10 flex items-center justify-center rounded-xl border border-lime-400/20 bg-lime-400/10 text-lime-300 hover:bg-lime-400/20 hover:border-emerald-300/50 transition-all"
                 aria-label="Expandir todo el menú"
                 title="Expandir todo el menú"
               >
@@ -399,7 +399,7 @@ export const DashboardLayout = ({ children, isAdmin = false }: { children?: Reac
             {/* VIP Club Member Card at Top of Sidebar */}
             <Link 
               to="/perfil"
-              className={cn("flex items-center p-3 bg-gradient-to-br from-[#111c2e] to-[#0b1220] border border-white/10 hover:border-cyan-400/40 rounded-2xl mb-4 shadow-lg relative group transition-all duration-300", sidebarExpandedAll ? "space-x-3" : "justify-center")}
+              className={cn("flex items-center p-3 bg-gradient-to-br from-[#111c2e] to-[#0b1220] border border-white/10 hover:border-emerald-400/40 rounded-2xl mb-4 shadow-lg relative group transition-all duration-300", sidebarExpandedAll ? "space-x-3" : "justify-center")}
               title="Ver mi perfil"
             >
               {/* Subtle neon glow on card corner */}
@@ -417,7 +417,7 @@ export const DashboardLayout = ({ children, isAdmin = false }: { children?: Reac
               </div>
               
               {sidebarExpandedAll && <div className="min-w-0 flex-1">
-                <p className="font-black text-white text-sm leading-tight group-hover:text-cyan-300 transition-colors truncate">
+                <p className="font-black text-white text-sm leading-tight group-hover:text-lime-300 transition-colors truncate">
                   {displayName}
                 </p>
                 {user.nickname ? (
@@ -449,7 +449,7 @@ export const DashboardLayout = ({ children, isAdmin = false }: { children?: Reac
                 </div>
               </div>}
 
-              {sidebarExpandedAll && <ChevronRight className="h-4 w-4 text-slate-500 group-hover:text-cyan-400 group-hover:translate-x-0.5 transition-all shrink-0" />}
+              {sidebarExpandedAll && <ChevronRight className="h-4 w-4 text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-0.5 transition-all shrink-0" />}
             </Link>
             
             {/* Nav sections */}
@@ -484,7 +484,7 @@ export const DashboardLayout = ({ children, isAdmin = false }: { children?: Reac
                             'relative flex items-center rounded-xl font-bold text-[13px] tracking-wide transition-all duration-200 group border',
                             sidebarExpandedAll ? 'flex-row space-x-3 px-3.5 py-2.5' : 'justify-center w-12 mx-auto py-3',
                             active
-                              ? 'bg-gradient-to-r from-fuchsia-500/15 to-cyan-400/10 text-white border-fuchsia-400/40 shadow-[inset_3px_0_0_#f00091,0_8px_22px_rgba(0,0,0,.18)]'
+                              ? 'bg-gradient-to-r from-lime-400/15 to-emerald-400/10 text-white border-lime-400/40 shadow-[inset_3px_0_0_#f00091,0_8px_22px_rgba(0,0,0,.18)]'
                               : 'text-slate-400 border-transparent hover:text-white hover:bg-white/5 hover:border-white/10'
                           )}
                         >
@@ -510,7 +510,7 @@ export const DashboardLayout = ({ children, isAdmin = false }: { children?: Reac
                               {link.badge}
                             </span>
                           ) : active && sidebarExpandedAll ? (
-                            <ChevronRight className="h-3.5 w-3.5 text-cyan-300 shrink-0" />
+                            <ChevronRight className="h-3.5 w-3.5 text-lime-300 shrink-0" />
                           ) : null}
                         </Link>
                       );
@@ -563,7 +563,7 @@ export const DashboardLayout = ({ children, isAdmin = false }: { children?: Reac
       </div>
 
       {/* ===== Mobile Bottom Tab Bar ===== */}
-      <nav className="pdb-mobile-nav md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#080d19]/95 backdrop-blur-2xl border-t border-fuchsia-500/25 shadow-[0_-12px_35px_rgba(0,0,0,.35)] safe-area-bottom">
+      <nav className="pdb-mobile-nav md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#080d19]/95 backdrop-blur-2xl border-t border-lime-400/25 shadow-[0_-12px_35px_rgba(0,0,0,.35)] safe-area-bottom">
         <div className="flex items-center justify-around h-16 px-2">
           {mobileTabs.map((tab) => {
             const Icon = tab.icon;
@@ -581,10 +581,10 @@ export const DashboardLayout = ({ children, isAdmin = false }: { children?: Reac
                 )}
               >
                 {active && (
-                  <span className="absolute top-0 w-10 h-[3px] bg-gradient-to-r from-fuchsia-500 to-cyan-300 rounded-full shadow-[0_0_10px_rgba(0,201,232,.55)]" />
+                  <span className="absolute top-0 w-10 h-[3px] bg-gradient-to-r from-lime-400 to-emerald-400 rounded-full shadow-[0_0_10px_rgba(16,185,129,.55)]" />
                 )}
                 <div className="relative">
-                  <Icon className={cn("h-5 w-5 transition-transform", active && "scale-110 text-cyan-300 drop-shadow-[0_0_8px_rgba(0,201,232,.5)]")} />
+                  <Icon className={cn("h-5 w-5 transition-transform", active && "scale-110 text-lime-300 drop-shadow-[0_0_8px_rgba(16,185,129,.5)]")} />
                   {showBadge && (
                     <span className="absolute -top-1.5 -right-2.5 bg-red-500 text-white text-[9px] font-black rounded-full h-4 min-w-4 px-1 flex items-center justify-center border border-slate-950 animate-pulse">
                       {pendingCount}
