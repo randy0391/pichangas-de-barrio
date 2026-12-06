@@ -1215,7 +1215,7 @@ export const AdminConvocatoriasPage = () => {
                                                 onClick={() => setAttendanceDialogId(c.id)} 
                                                 className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold h-11 px-4 rounded-xl text-xs uppercase tracking-wider flex items-center gap-2 shadow-md"
                                             >
-                                                <ClipboardCheck size={16} /> Tomar Lista
+                                                <ClipboardCheck size={19} /> <span>Tomar lista</span>
                                             </Button>
 
                                             {/* Botón Ver / Ocultar Cancha y Equipos */}
@@ -1247,7 +1247,7 @@ export const AdminConvocatoriasPage = () => {
                                                 }`}
                                                 title={c.confirmed_count < c.max_players ? `Requiere cupo completo (${c.confirmed_count}/${c.max_players})` : 'Sortear alineaciones'}
                                             >
-                                                <Shuffle size={16} /> {c.has_teams ? 'Volver a Sortear' : 'Sortear'}
+                                                <Shuffle size={19} /> <span>{c.has_teams ? 'Volver a sortear' : 'Sortear'}</span>
                                             </Button>
 
                                         </div>
