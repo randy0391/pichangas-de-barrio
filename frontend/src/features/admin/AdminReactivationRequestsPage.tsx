@@ -44,11 +44,11 @@ export const AdminReactivationRequestsPage = () => {
       {loading ? <p className="text-slate-400">Cargando solicitudes...</p> : items.length === 0 ? (
         <div className="rounded-2xl border border-slate-800 bg-[#0b1221] p-10 text-center text-slate-400"><ShieldCheck className="mx-auto mb-3" size={32}/>No hay solicitudes registradas.</div>
       ) : (
-        <div className="space-y-3">
+        <div className="pdb-admin-reactivation-list space-y-3">
           {items.map(item => {
             const player = item.user || {};
             const name = [player.nombres, player.apellido_paterno, player.apellido_materno].filter(Boolean).join(' ');
-            return <div key={item.id} className="rounded-2xl border border-slate-800 bg-[#0b1221] p-5">
+            return <div key={item.id} className="pdb-admin-reactivation-card rounded-2xl border border-slate-800 bg-[#0b1221] p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div><h2 className="font-black text-white">{name || `Jugador #${player.id}`}</h2><p className="text-sm text-slate-400">{player.phone || player.email || 'Sin contacto'}</p><p className="mt-1 text-xs text-slate-500">Registrado: {player.created_at ? new Date(player.created_at).toLocaleDateString('es-PE') : '—'} · Última inscripción: {player.last_convocatoria_at ? new Date(player.last_convocatoria_at).toLocaleDateString('es-PE') : 'Nunca'}</p></div>
                 <span className={item.status === 'pending' ? 'rounded-full bg-amber-400/10 px-3 py-1 text-xs font-bold text-amber-300' : 'rounded-full bg-slate-700 px-3 py-1 text-xs font-bold text-slate-200'}>{item.status === 'pending' ? 'Pendiente' : item.status === 'approved' ? 'Aprobada' : 'Rechazada'}</span>
