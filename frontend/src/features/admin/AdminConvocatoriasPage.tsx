@@ -267,7 +267,7 @@ const TeamsList = ({ convocatoriaId }: { convocatoriaId: number }) => {
         <div className="space-y-4 pt-2">
             {/* Barra de Controles: Conmutador Cancha Táctica vs Lista y Copiar */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="pdb-match-primary-actions grid grid-cols-3 gap-2">
                     <button
                         type="button"
                         onClick={() => setViewMode('pitch')}
