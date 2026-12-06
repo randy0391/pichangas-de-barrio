@@ -1696,3 +1696,268 @@
     font-size: 9px;
   }
 }
+
+
+/* ===== Unified Square UI System — all authenticated screens ===== */
+@layer base {
+  body {
+    background:
+      radial-gradient(ellipse at 8% 0%, rgb(132 204 22 / 9%), transparent 34rem),
+      radial-gradient(ellipse at 94% 12%, rgb(16 185 129 / 7%), transparent 32rem),
+      #080b10;
+  }
+
+  :focus-visible {
+    outline-color: #a5e900;
+  }
+}
+
+@layer components {
+  .pdb-shell {
+    --pdb-lime: #a5e900;
+    --pdb-emerald: #10b981;
+    --pdb-panel: #101722;
+    --pdb-panel-raised: #151f2c;
+    --pdb-line: rgb(148 163 184 / 16%);
+  }
+
+  .pdb-header,
+  .pdb-sidebar,
+  .pdb-mobile-nav,
+  .pdb-mobile-menu-panel {
+    background-color: rgb(8 12 18 / 97%);
+    border-color: rgb(165 233 0 / 16%);
+  }
+
+  .pdb-header {
+    background-image: linear-gradient(100deg, rgb(165 233 0 / 7%), transparent 45%, rgb(16 185 129 / 6%));
+  }
+
+  .pdb-header a:first-child img {
+    border-color: #a5e900;
+    box-shadow: 0 0 0 3px rgb(165 233 0 / 12%), 0 0 22px rgb(165 233 0 / 17%);
+  }
+
+  /* Standardize all primary and secondary action controls without changing handlers. */
+  .pdb-shell button,
+  .pdb-shell [role="button"] {
+    min-height: 42px;
+    border-radius: 13px;
+    font-weight: 750;
+    letter-spacing: -.015em;
+    touch-action: manipulation;
+  }
+
+  .pdb-shell button:focus-visible,
+  .pdb-shell a:focus-visible {
+    outline: 2px solid #a5e900;
+    outline-offset: 3px;
+  }
+
+  .pdb-shell input,
+  .pdb-shell select,
+  .pdb-shell textarea {
+    min-height: 44px;
+    border-radius: 12px;
+    border-color: rgb(148 163 184 / 24%);
+    background-color: #0d141e;
+    color: #f8fafc;
+  }
+
+  .pdb-shell input:focus,
+  .pdb-shell select:focus,
+  .pdb-shell textarea:focus {
+    border-color: rgb(165 233 0 / 65%);
+    box-shadow: 0 0 0 3px rgb(165 233 0 / 10%);
+    outline: none;
+  }
+
+  /* Shared surfaces used by forms, detail panels, tables and modal content. */
+  .pdb-shell .bg-slate-900,
+  .pdb-shell .bg-slate-900\/90,
+  .pdb-shell .bg-slate-900\/80 {
+    border-color: var(--pdb-line);
+  }
+
+  .pdb-shell .rounded-2xl,
+  .pdb-shell .rounded-3xl {
+    border-radius: 17px;
+  }
+
+  .pdb-shell table thead,
+  .pdb-shell [role="table"] [role="row"]:first-child {
+    background: #151f2c;
+    color: #dbe5ef;
+  }
+
+  .pdb-shell table th {
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: .055em;
+    text-transform: uppercase;
+  }
+
+  .pdb-shell table td,
+  .pdb-shell table th {
+    border-color: rgb(148 163 184 / 14%);
+  }
+
+  /* Navigation becomes a consistent set of square touch tiles. */
+  .pdb-sidebar nav a,
+  .pdb-mobile-menu-panel nav a,
+  .pdb-mobile-menu-panel a[href] {
+    min-height: 54px;
+    margin-block: 5px;
+    padding: 9px 12px;
+    border: 1px solid rgb(148 163 184 / 13%);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #151f2c, #0d141e);
+  }
+
+  .pdb-sidebar nav a svg,
+  .pdb-mobile-menu-panel nav a svg,
+  .pdb-mobile-menu-panel a[href] svg {
+    color: #a5e900;
+  }
+
+  .pdb-sidebar nav a[aria-current="page"],
+  .pdb-mobile-menu-panel nav a[aria-current="page"] {
+    border-color: rgb(165 233 0 / 65%);
+    background: linear-gradient(135deg, #a5e900, #72c900);
+    color: #07100a;
+    box-shadow: 0 8px 22px rgb(132 204 22 / 17%);
+  }
+
+  .pdb-sidebar nav a[aria-current="page"] svg,
+  .pdb-mobile-menu-panel nav a[aria-current="page"] svg {
+    color: #07100a;
+  }
+
+  .pdb-mobile-nav a {
+    min-height: 56px;
+    border-radius: 14px;
+  }
+
+  /* Clickable content panels read as tactile tiles across every feature. */
+  .pdb-shell a[class*="border"][class*="rounded-2xl"],
+  .pdb-shell a[class*="border"][class*="rounded-3xl"],
+  .pdb-shell button[class*="border"][class*="rounded-2xl"],
+  .pdb-shell button[class*="border"][class*="rounded-3xl"] {
+    border-color: var(--pdb-line);
+  }
+
+  .pdb-shell a[class*="hover:border-primary"]:hover,
+  .pdb-shell a[class*="hover:border-lime"]:hover,
+  .pdb-shell button[class*="hover:border-primary"]:hover {
+    border-color: rgb(165 233 0 / 58%);
+    box-shadow: 0 10px 26px rgb(0 0 0 / 22%);
+  }
+
+  .pdb-shell .text-primary {
+    color: #a5e900;
+  }
+
+  .pdb-shell .border-primary\/30,
+  .pdb-shell .border-primary\/40 {
+    border-color: rgb(165 233 0 / 35%);
+  }
+
+  .pdb-shell .bg-primary\/10,
+  .pdb-shell .bg-primary\/20 {
+    background-color: rgb(165 233 0 / 10%);
+  }
+
+  .pdb-shell .text-cyan-400,
+  .pdb-shell .text-pink-400 {
+    color: #6ee7b7;
+  }
+
+  /* Admin dashboard quick actions: square icon-first cards. */
+  .pdb-dashboard--admin section a.group {
+    min-height: 150px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    padding: 16px;
+    text-align: center;
+    border: 1px solid var(--pdb-line);
+    border-radius: 18px;
+    background: linear-gradient(145deg, #151f2c, #0c131d);
+  }
+
+  .pdb-dashboard--admin section a.group > div:first-child {
+    width: 54px;
+    height: 54px;
+    flex: 0 0 54px;
+    border-radius: 15px;
+    background: rgb(165 233 0 / 11%);
+    color: #a5e900;
+  }
+
+  .pdb-dashboard--admin section a.group > svg {
+    display: none;
+  }
+
+  /* Player shortcuts become three clear square actions on mobile and desktop. */
+  .pdb-dashboard--player > div:first-child > div:last-child {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    max-width: 540px;
+  }
+
+  .pdb-dashboard--player > div:first-child > div:last-child > button,
+  .pdb-dashboard--player > div:first-child > div:last-child > a > button {
+    display: flex;
+    width: 100%;
+    min-height: 88px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 6px;
+    white-space: normal;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.25;
+  }
+
+  .pdb-dashboard--player > div:first-child > div:last-child svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (max-width: 767px) {
+  .pdb-shell button,
+  .pdb-shell [role="button"] {
+    min-height: 46px;
+  }
+
+  .pdb-dashboard--admin section a.group {
+    min-height: 116px;
+  }
+
+  .pdb-dashboard--player > div:first-child > div:last-child {
+    gap: 7px;
+  }
+
+  .pdb-dashboard--player > div:first-child > div:last-child > button,
+  .pdb-dashboard--player > div:first-child > div:last-child > a > button {
+    min-height: 82px;
+    font-size: 9px;
+  }
+
+  .pdb-shell table {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdb-shell button:active,
+  .pdb-shell a:active {
+    transform: none;
+  }
+}
