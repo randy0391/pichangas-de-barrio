@@ -2897,3 +2897,120 @@
     padding: 12px !important;
   }
 }
+
+
+/* ===== Public, authentication and shared modal surfaces ===== */
+.pdb-auth-page {
+  color: #f1f5f9;
+  background: #070b14 !important;
+}
+.pdb-auth-page .pdb-auth-card {
+  border: 1px solid rgb(148 163 184 / 18%) !important;
+  border-radius: 16px !important;
+  background: rgb(15 23 42 / 94%) !important;
+  box-shadow: 0 24px 70px rgb(0 0 0 / 45%);
+}
+.pdb-auth-page button,
+.pdb-auth-page a[class*="bg-"],
+.pdb-auth-page [role="button"] {
+  border-radius: 8px !important;
+  text-align: center;
+  justify-content: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+.pdb-auth-page button > span {
+  text-align: center;
+}
+.pdb-auth-page input,
+.pdb-auth-page select,
+.pdb-auth-page textarea {
+  border-radius: 8px !important;
+  min-width: 0;
+  max-width: 100%;
+}
+.pdb-auth-page img {
+  max-width: 100%;
+}
+.pdb-auth-page [class*="text-pink"],
+.pdb-auth-page [class*="text-fuchsia"],
+.pdb-auth-page [class*="text-cyan"] {
+  color: #a5e900 !important;
+}
+.pdb-auth-page [class*="border-pink"],
+.pdb-auth-page [class*="border-fuchsia"],
+.pdb-auth-page [class*="border-cyan"] {
+  border-color: rgb(165 233 0 / 25%) !important;
+}
+.pdb-auth-page [class*="bg-pink"],
+.pdb-auth-page [class*="bg-fuchsia"],
+.pdb-auth-page [class*="bg-cyan"] {
+  background-color: rgb(165 233 0 / 10%) !important;
+}
+.pdb-shell [role="dialog"] {
+  border-radius: 14px !important;
+  max-width: min(96vw, 760px);
+  max-height: min(90dvh, 900px);
+  overflow-y: auto;
+}
+.pdb-shell [role="dialog"] button,
+.fixed [role="dialog"] button {
+  border-radius: 8px !important;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.2;
+}
+.pdb-shell [role="dialog"] input,
+.pdb-shell [role="dialog"] select,
+.pdb-shell [role="dialog"] textarea {
+  border-radius: 8px !important;
+  min-width: 0;
+  max-width: 100%;
+}
+.pdb-shell [role="dialog"] [class*="rounded-3xl"],
+.pdb-shell [role="dialog"] [class*="rounded-2xl"] {
+  border-radius: 12px !important;
+}
+.pdb-premium-page--reactivation button {
+  border-radius: 8px !important;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+}
+.pdb-premium-page--reactivation section {
+  border-radius: 14px !important;
+}
+@media (max-width: 767px) {
+  .pdb-auth-page {
+    padding: 12px !important;
+    align-items: flex-start !important;
+  }
+  .pdb-auth-page .pdb-auth-card {
+    width: 100%;
+    border-radius: 14px !important;
+    margin-block: 12px;
+  }
+  .pdb-auth-page .pdb-auth-card > div {
+    min-width: 0;
+  }
+  .pdb-auth-page button {
+    min-height: 44px;
+    padding-inline: 12px;
+  }
+  .pdb-shell [role="dialog"] {
+    width: calc(100vw - 20px) !important;
+    max-width: calc(100vw - 20px) !important;
+    max-height: 88dvh !important;
+    padding: 14px !important;
+    border-radius: 12px !important;
+  }
+}
+/* Public navigation and footer controls use the same square language. */
+.pdb-public-shell button,
+.pdb-public-shell a[class*="bg-"] {
+  border-radius: 8px !important;
+  text-align: center;
+  justify-content: center;
+}
