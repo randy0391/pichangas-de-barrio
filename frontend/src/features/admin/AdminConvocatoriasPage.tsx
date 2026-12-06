@@ -256,7 +256,7 @@ const TeamsList = ({ convocatoriaId }: { convocatoriaId: number }) => {
     });
 
     const teamGradients = [
-        'from-blue-600 to-cyan-500', 
+        'from-blue-600 to-emerald-500', 
         'from-rose-600 to-amber-500', 
         'from-emerald-600 to-teal-500', 
         'from-purple-600 to-indigo-500', 
@@ -656,9 +656,9 @@ export const AdminConvocatoriasPage = () => {
                     <p className="text-2xl font-black text-slate-600 dark:text-slate-400 mt-1">{stats.completadas}</p>
                     <p className="text-xs text-slate-400">Partidos jugados</p>
                 </div>
-                <div className="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-cyan-500/20 shadow-md">
-                    <p className="text-xs font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">Confirmaciones</p>
-                    <p className="text-2xl font-black text-cyan-600 dark:text-cyan-400 mt-1">{stats.totalConfirmados}</p>
+                <div className="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-emerald-500/20 shadow-md">
+                    <p className="text-xs font-bold text-cyan-600 dark:text-emerald-400 uppercase tracking-wider">Confirmaciones</p>
+                    <p className="text-2xl font-black text-cyan-600 dark:text-emerald-400 mt-1">{stats.totalConfirmados}</p>
                     <p className="text-xs text-slate-400">Total cupos ocupados</p>
                 </div>
             </div>
@@ -784,7 +784,7 @@ export const AdminConvocatoriasPage = () => {
                                 {/* Hora */}
                                 <div className="space-y-2">
                                     <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-                                        <Clock size={14} className="text-cyan-500" /> Hora del Partido *
+                                        <Clock size={14} className="text-emerald-500" /> Hora del Partido *
                                     </label>
                                     <Input 
                                         type="time" 
@@ -975,8 +975,8 @@ export const AdminConvocatoriasPage = () => {
                             onClick={() => setStatusFilter('martes')}
                             className={`px-3 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
                                 statusFilter === 'martes'
-                                    ? 'bg-cyan-500 text-slate-950 font-black shadow-md'
-                                    : 'text-slate-600 dark:text-slate-400 hover:text-cyan-400'
+                                    ? 'bg-emerald-500 text-slate-950 font-black shadow-md'
+                                    : 'text-slate-600 dark:text-slate-400 hover:text-emerald-400'
                             }`}
                         >
                             Martes
@@ -1106,7 +1106,7 @@ export const AdminConvocatoriasPage = () => {
                                             </span>
 
                                             {/* Formato Equipos */}
-                                            <span className="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20 text-xs font-black uppercase tracking-wider">
+                                            <span className="px-3 py-1 rounded-full bg-emerald-500/10 text-cyan-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-black uppercase tracking-wider">
                                                 👕 {c.num_teams} Equipos
                                             </span>
 
@@ -1198,7 +1198,7 @@ export const AdminConvocatoriasPage = () => {
                                                     isCupoLleno 
                                                         ? 'bg-gradient-to-r from-emerald-500 to-teal-400' 
                                                         : fillPercent > 50 
-                                                            ? 'bg-gradient-to-r from-cyan-500 to-blue-500' 
+                                                            ? 'bg-gradient-to-r from-emerald-500 to-blue-500' 
                                                             : 'bg-gradient-to-r from-amber-500 to-orange-400'
                                                 }`}
                                                 style={{ width: `${fillPercent}%` }}
