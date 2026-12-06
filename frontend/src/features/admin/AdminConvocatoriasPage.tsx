@@ -1085,13 +1085,13 @@ export const AdminConvocatoriasPage = () => {
                                 initial={{ opacity: 0, y: 10 }} 
                                 animate={{ opacity: 1, y: 0 }} 
                                 transition={{ delay: i * 0.03 }}
-                                className={`bg-white dark:bg-slate-900 rounded-3xl border shadow-xl overflow-hidden transition-all ${
+                                className={`pdb-admin-match-card bg-white dark:bg-slate-900 rounded-2xl border shadow-xl overflow-hidden transition-all ${
                                     isAbierta 
                                         ? 'border-emerald-500/30 hover:border-emerald-500/60 shadow-emerald-500/5' 
                                         : 'border-slate-200 dark:border-slate-800/80 opacity-95'
                                 }`}
                             >
-                                <div className="p-6 space-y-5">
+                                <div className="pdb-admin-match-card-body p-5 space-y-4">
                                     {/* Fila Superior: Badges de Estado, Formato, Costo y Rival */}
                                     <div className="flex flex-wrap items-center justify-between gap-3">
                                         <div className="flex flex-wrap items-center gap-2">
@@ -1166,7 +1166,7 @@ export const AdminConvocatoriasPage = () => {
                                     </div>
 
                                     {/* Barra de Progreso de Capacidad de Jugadores */}
-                                    <div className="p-4 bg-slate-50 dark:bg-slate-950/60 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2.5">
+                                    <div className="pdb-admin-match-progress p-3 bg-slate-50 dark:bg-slate-950/60 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2">
                                         <div className="flex justify-between items-center text-xs">
                                             <span className="font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                                                 <Users size={15} className="text-primary" />
