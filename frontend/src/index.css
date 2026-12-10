@@ -3551,7 +3551,18 @@
   }
 }
 
-/* ===== Wallet reports: prevent mobile action buttons from collapsing vertically ===== */
+/* ===== Wallet reports: compact square controls and prevent mobile action buttons from collapsing ===== */
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets button,
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets a[role="button"] {
+  border-radius: 8px !important;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  line-height: 1.2;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets button svg {
+  flex: 0 0 auto;
+}
 .pdb-shell .pdb-content .pdb-premium-page--admin-wallets .overflow-x-auto {
   max-width: 100%;
   overflow-x: auto;
