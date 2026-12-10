@@ -908,7 +908,7 @@ export const AdminWalletReportsSection: React.FC<AdminWalletReportsSectionProps>
             )}
 
             {/* ACTION BUTTONS: EXPORT EXCEL & COPY WHATSAPP */}
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Button
                 type="button"
                 onClick={exportToExcel}
@@ -961,35 +961,35 @@ export const AdminWalletReportsSection: React.FC<AdminWalletReportsSectionProps>
               <button
                 type="button"
                 onClick={() => applyDatePreset('today')}
-                className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-[11px] transition-colors"
+                className="min-h-9 rounded-lg border border-slate-700/70 bg-slate-800 px-3 py-2 text-center text-[11px] font-bold leading-tight text-slate-200 whitespace-nowrap transition-colors hover:bg-slate-700"
               >
                 Hoy
               </button>
               <button
                 type="button"
                 onClick={() => applyDatePreset('7days')}
-                className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-[11px] transition-colors"
+                className="min-h-9 rounded-lg border border-slate-700/70 bg-slate-800 px-3 py-2 text-center text-[11px] font-bold leading-tight text-slate-200 whitespace-nowrap transition-colors hover:bg-slate-700"
               >
                 Últimos 7 días
               </button>
               <button
                 type="button"
                 onClick={() => applyDatePreset('month')}
-                className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-[11px] transition-colors"
+                className="min-h-9 rounded-lg border border-slate-700/70 bg-slate-800 px-3 py-2 text-center text-[11px] font-bold leading-tight text-slate-200 whitespace-nowrap transition-colors hover:bg-slate-700"
               >
                 Este mes
               </button>
               <button
                 type="button"
                 onClick={() => applyDatePreset('year')}
-                className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-[11px] transition-colors"
+                className="min-h-9 rounded-lg border border-slate-700/70 bg-slate-800 px-3 py-2 text-center text-[11px] font-bold leading-tight text-slate-200 whitespace-nowrap transition-colors hover:bg-slate-700"
               >
                 Este año
               </button>
               <button
                 type="button"
                 onClick={() => applyDatePreset('all')}
-                className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-[11px] transition-colors"
+                className="min-h-9 rounded-lg border border-slate-700/70 bg-slate-800 px-3 py-2 text-center text-[11px] font-bold leading-tight text-slate-200 whitespace-nowrap transition-colors hover:bg-slate-700"
               >
                 Todas las fechas
               </button>
@@ -1005,7 +1005,7 @@ export const AdminWalletReportsSection: React.FC<AdminWalletReportsSectionProps>
                   setSearchQuery('');
                   setCurrentPage(1);
                 }}
-                className="text-[11px] text-red-400 hover:text-red-300 font-bold flex items-center gap-1 transition-colors px-2 py-1"
+                className="inline-flex min-h-9 items-center justify-center gap-1 rounded-lg border border-red-500/20 px-3 py-2 text-center text-[11px] font-bold leading-tight text-red-400 transition-colors hover:text-red-300 whitespace-nowrap"
               >
                 <RotateCcw className="h-3 w-3" /> Limpiar filtros
               </button>
@@ -1128,11 +1128,11 @@ export const AdminWalletReportsSection: React.FC<AdminWalletReportsSectionProps>
                                   playerName: tx.user_name,
                                   amount: String(tx.amount)
                                 })}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 border border-purple-500/30 text-xs font-bold transition-all"
+                                className="inline-flex min-w-[76px] min-h-[42px] flex-nowrap items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-purple-500/10 px-3 py-2 text-xs font-bold text-purple-300 border border-purple-500/30 transition-all hover:bg-purple-500/20 shrink-0"
                                 title="Ver comprobante de pago"
                               >
                                 <Eye className="h-3 w-3 text-purple-400" />
-                                <span>Ver</span>
+                                <span className="whitespace-nowrap break-normal">Ver</span>
                               </button>
                             ) : (
                               <span className="text-xs text-slate-600 italic">Sin voucher</span>
