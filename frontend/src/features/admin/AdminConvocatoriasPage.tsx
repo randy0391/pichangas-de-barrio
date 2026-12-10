@@ -51,10 +51,18 @@ import { TacticalPitch } from '@/features/convocatorias/TacticalPitch';
 import { PlayerCardModal } from '@/components/player/PlayerCardModal';
 
 const getPlayerWhatsAppUrl = (phone?: string | null) => {
-    const digits = String(phone || '').replace(/\\D/g, '');
+    const digits = String(phone || '').replace(/\D/g, '');
     if (!digits) return null;
     const international = digits.startsWith('51') ? digits : `51${digits}`;
-    return `https://wa.me/${international}`;
+    const fallback = `https://wa.me/${international}`;
+
+    // En Android, fija el paquete de WhatsApp personal (no WhatsApp Business).
+    // Chrome abrirá la app personal si está instalada; el fallback conserva el chat web.
+    if (typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent)) {
+        return `intent://send?phone=${international}#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=${encodeURIComponent(fallback)};end`;
+    }
+
+    return fallback;
 };
 
 const getPlayerName = (user: any) => {
