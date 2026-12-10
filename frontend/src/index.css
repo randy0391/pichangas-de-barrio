@@ -3550,3 +3550,68 @@
     padding: 13px !important;
   }
 }
+
+/* ===== Wallet reports: prevent mobile action buttons from collapsing vertically ===== */
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets .overflow-x-auto {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets table {
+  min-width: 860px;
+  table-layout: auto;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets table th:last-child,
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets table td:last-child {
+  min-width: 132px;
+  white-space: nowrap;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets table td:last-child > div {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: max-content;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets table td:last-child button,
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets table td:last-child a {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 38px;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 8px !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all;
+  line-height: 1;
+  text-align: center;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets table td:last-child button svg,
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets table td:last-child a svg {
+  flex: 0 0 auto;
+}
+@media (max-width: 767px) {
+  .pdb-shell .pdb-content .pdb-premium-page--admin-wallets table {
+    min-width: 900px;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--admin-wallets table th:last-child,
+  .pdb-shell .pdb-content .pdb-premium-page--admin-wallets table td:last-child {
+    min-width: 145px;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--admin-wallets table td:last-child button,
+  .pdb-shell .pdb-content .pdb-premium-page--admin-wallets table td:last-child a {
+    min-height: 38px;
+    padding: 8px 9px;
+    font-size: 11px;
+  }
+  .pdb-shell .pdb-content .pdb-premium-page--admin-wallets > div {
+    min-width: 0;
+  }
+}
