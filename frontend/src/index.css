@@ -3626,3 +3626,31 @@
     min-width: 0;
   }
 }
+
+/* Wallet report mobile: keep voucher and status controls readable */
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets table td button {
+  max-width: none;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets table td button span {
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets table td:nth-child(5) button {
+  min-width: 76px;
+  min-height: 42px;
+  flex: 0 0 auto;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets table td:nth-child(6) {
+  min-width: 128px;
+  white-space: nowrap;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets table td:nth-child(6) > span {
+  white-space: nowrap;
+}
+.pdb-shell .pdb-content .pdb-premium-page--admin-wallets button {
+  border-radius: 8px !important;
+}
