@@ -40,7 +40,8 @@ import {
     ClipboardCheck,
     Calendar,
     Zap,
-    Repeat
+    Repeat,
+    MessageCircle
 } from 'lucide-react';
 import { Pagination } from '@/components/ui/Pagination';
 import { Link } from 'react-router-dom';
@@ -48,6 +49,13 @@ import { AdminAttendanceDialog } from './AdminAttendanceDialog';
 import { AdminRecurringScheduleDialog } from './AdminRecurringScheduleDialog';
 import { TacticalPitch } from '@/features/convocatorias/TacticalPitch';
 import { PlayerCardModal } from '@/components/player/PlayerCardModal';
+
+const getPlayerWhatsAppUrl = (phone?: string | null) => {
+    const digits = String(phone || '').replace(/\\D/g, '');
+    if (!digits) return null;
+    const international = digits.startsWith('51') ? digits : `51${digits}`;
+    return `https://wa.me/${international}`;
+};
 
 const getPlayerName = (user: any) => {
     if (!user) return 'Jugador';
@@ -208,6 +216,18 @@ const TeamsList = ({ convocatoriaId }: { convocatoriaId: number }) => {
                                     </p>
                                     <p className="text-xs text-slate-400 truncate">{p.user?.phone || 'Sin teléfono'}</p>
                                 </div>
+                                {getPlayerWhatsAppUrl(p.user?.phone) && (
+                                    <a
+                                        href={getPlayerWhatsAppUrl(p.user?.phone)!}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={`Contactar por WhatsApp a ${name}`}
+                                        title={`Escribir por WhatsApp a ${name}`}
+                                        className="w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500 hover:text-white transition-colors"
+                                    >
+                                        <MessageCircle size={17} />
+                                    </a>
+                                )}
                                 {p.payment_receipt && (
                                     <button 
                                         onClick={() => window.open(p.payment_receipt!, '_blank')} 
@@ -368,6 +388,18 @@ const TeamsList = ({ convocatoriaId }: { convocatoriaId: number }) => {
                                                     <span className="text-[11px] text-slate-400 block truncate">{p.user?.phone || 'Sin número'}</span>
                                                 </div>
 
+                                                {getPlayerWhatsAppUrl(p.user?.phone) && (
+                                                    <a
+                                                        href={getPlayerWhatsAppUrl(p.user?.phone)!}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        aria-label={`Contactar por WhatsApp a ${name}`}
+                                                        title={`Escribir por WhatsApp a ${name}`}
+                                                        className="w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500 hover:text-white transition-colors"
+                                                    >
+                                                        <MessageCircle size={17} />
+                                                    </a>
+                                                )}
                                                 <button 
                                                     onClick={() => {
                                                         toast(`¿Eliminar la reserva de ${name}?`, {
