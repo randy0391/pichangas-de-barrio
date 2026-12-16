@@ -27,6 +27,11 @@ export const AdminAttendanceDialog: React.FC<AdminAttendanceDialogProps> = ({ co
     const [editingAmountId, setEditingAmountId] = useState<number | null>(null);
     const [tempAmount, setTempAmount] = useState<string>('');
 
+    const getAttendancePlayerName = (confirmation: any) => {
+        const user = confirmation?.user;
+        return user?.full_name || user?.name || [user?.nombres, user?.apellido_paterno, user?.apellido_materno].filter(Boolean).join(' ') || confirmation?.guest_name || 'Invitado';
+    };
+
     const confirmados = useMemo(() => {
         return convocatoria?.confirmaciones?.filter(c => c.status === 'confirmado') || [];
     }, [convocatoria]);
@@ -78,9 +83,9 @@ export const AdminAttendanceDialog: React.FC<AdminAttendanceDialogProps> = ({ co
         if (!searchFilter.trim()) return confirmados;
         const q = searchFilter.toLowerCase();
         return confirmados.filter(c =>
-            (c.user.name || '').toLowerCase().includes(q) ||
-            (c.user.nickname || '').toLowerCase().includes(q) ||
-            (c.user.dni || '').toLowerCase().includes(q)
+            getAttendancePlayerName(c).toLowerCase().includes(q) ||
+            (c.user?.nickname || '').toLowerCase().includes(q) ||
+            (c.user?.dni || '').toLowerCase().includes(q)
         );
     }, [confirmados, searchFilter]);
 
@@ -214,7 +219,7 @@ export const AdminAttendanceDialog: React.FC<AdminAttendanceDialogProps> = ({ co
         }
 
         confirmados.forEach(c => {
-            const name = `"${c.user.name}"`;
+            const name = `"${getAttendancePlayerName(c)}"`;
             const role = `"${c.match_role.toUpperCase()}"`;
             const title = `"${convocatoria.title}"`;
             const dateStr = `"${date}"`;
@@ -372,9 +377,9 @@ export const AdminAttendanceDialog: React.FC<AdminAttendanceDialogProps> = ({ co
                                         </div>
                                         <div className="min-w-0">
                                             <div className="flex items-center gap-2 flex-wrap">
-                                                <span className="font-bold text-sm text-white truncate">{c.user.name}</span>
-                                                {c.user.nickname && (
-                                                    <span className="text-[11px] text-lime-400 font-bold">"{c.user.nickname}"</span>
+                                                <span className="font-bold text-sm text-white truncate">{getAttendancePlayerName(c)}</span>
+                                                {c.user?.nickname && (
+                                                    <span className="text-[11px] text-lime-400 font-bold">"{c.user?.nickname}"</span>
                                                 )}
                                                 <span className={`text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${
                                                     c.match_role === 'portero' ? 'bg-yellow-400/10 text-yellow-400 border border-yellow-400/30' : 'bg-slate-800 text-slate-400'
