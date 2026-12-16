@@ -31,6 +31,8 @@ class AttendanceController extends Controller
         }
         $amount = (float)$amount;
 
+        // Los invitados sin cuenta pueden quedar en la lista, pero no generan multas asociadas a usuarios.
+        if ($confirmacion->user_id) {
         // Si es falta o tardanza, y mandaron un monto mayor a 0, creamos la multa
         if (in_array($request->attendance, ['falta', 'tardanza']) && $amount > 0) {
             $multa = Multa::where('user_id', $confirmacion->user_id)
@@ -59,6 +61,7 @@ class AttendanceController extends Controller
                  ->where('convocatoria_id', $confirmacion->convocatoria_id)
                  ->where('status', 'pendiente')
                  ->delete();
+        }
         }
 
         return response()->json(['message' => 'Asistencia guardada', 'confirmacion' => $confirmacion]);
@@ -97,6 +100,8 @@ class AttendanceController extends Controller
                     $amount = 30.00;
                 }
 
+                // Solo jugadores con cuenta pueden generar o eliminar multas.
+                if ($confirmacion->user_id) {
                 if (in_array($item['attendance'], ['falta', 'tardanza']) && $amount > 0) {
                     $multa = Multa::where('user_id', $confirmacion->user_id)
                                   ->where('convocatoria_id', $convocatoria->id)
@@ -123,6 +128,7 @@ class AttendanceController extends Controller
                          ->where('convocatoria_id', $convocatoria->id)
                          ->where('status', 'pendiente')
                          ->delete();
+                }
                 }
             }
         });
