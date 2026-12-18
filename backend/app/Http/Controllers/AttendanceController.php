@@ -136,6 +136,57 @@ class AttendanceController extends Controller
         return response()->json(['message' => 'Asistencias guardadas exitosamente']);
     }
 
+
+    public function ranking(Request $request)
+    {
+        if (!$request->user()->isAdmin()) {
+            return response()->json(['message' => 'Unauthorized'], 403);
+        }
+
+        // Una pichanga cuenta una sola vez por jugador, únicamente si fue presente o tardanza.
+        // DISTINCT evita duplicar participaciones si existieran confirmaciones repetidas.
+        $ranking = \\Illuminate\\Support\\Facades\\DB::table('confirmaciones as c')
+            ->join('users as u', 'u.id', '=', 'c.user_id')
+            ->join('convocatorias as cv', 'cv.id', '=', 'c.convocatoria_id')
+            ->whereIn('c.attendance', ['presente', 'tardanza'])
+            ->select(
+                'u.id as user_id',
+                'u.nombres',
+                'u.apellido_paterno',
+                'u.apellido_materno',
+                'u.nickname'
+            )
+            ->selectRaw('COUNT(DISTINCT c.convocatoria_id) as participaciones')
+            ->selectRaw('MAX(cv.match_date) as ultima_pichanga')
+            ->groupBy('u.id', 'u.nombres', 'u.apellido_paterno', 'u.apellido_materno', 'u.nickname')
+            ->orderByDesc('participaciones')
+            ->orderBy('u.apellido_paterno')
+            ->get()
+            ->values()
+            ->map(function ($player, $index) {
+                $fullName = trim(implode(' ', array_filter([
+                    $player->nombres,
+                    $player->apellido_paterno,
+                    $player->apellido_materno,
+                ])));
+
+                return [
+                    'position' => $index + 1,
+                    'user_id' => (int) $player->user_id,
+                    'user_name' => $fullName ?: ($player->nickname ?: 'Jugador'),
+                    'nickname' => $player->nickname,
+                    'participaciones' => (int) $player->participaciones,
+                    'ultima_pichanga' => $player->ultima_pichanga,
+                ];
+            });
+
+        return response()->json([
+            'data' => $ranking,
+            'total_jugadores' => $ranking->count(),
+            'total_participaciones' => $ranking->sum('participaciones'),
+        ]);
+    }
+
     public function report(Request $request)
     {
         if (!$request->user()->isAdmin()) return response()->json(['message' => 'Unauthorized'], 403);
