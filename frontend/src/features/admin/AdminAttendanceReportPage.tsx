@@ -19,7 +19,6 @@ import {
     CalendarDays,
     MapPin,
     ExternalLink,
-    Trophy
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -63,16 +62,6 @@ export const AdminAttendanceReportPage = () => {
     const [statusFilter, setStatusFilter] = useState<'all' | 'presente' | 'tardanza' | 'falta' | 'pendiente'>('all');
     const [currentPage, setCurrentPage] = useState(1);
     const pageSize = 15;
-
-    const { data: rankingResponse, isLoading: isRankingLoading } = useQuery({
-        queryKey: ['attendance-participation-ranking'],
-        queryFn: async () => {
-            const { data } = await api.get('/admin/attendance-ranking');
-            return data;
-        },
-    });
-
-    const rankingRows = rankingResponse?.data || [];
 
     // Fetch attendance report data
     const { data: response, isLoading } = useQuery<AttendanceResponse | AttendanceRow[]>({
@@ -231,59 +220,6 @@ export const AdminAttendanceReportPage = () => {
                     </Button>
                 </div>
             </div>
-
-            {/* Ranking histórico: solo presente y tardanza cuentan como participación */}
-            <section className="bg-slate-950/80 border border-emerald-500/20 rounded-2xl p-4 md:p-6 shadow-xl space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <h2 className="text-lg md:text-xl font-black text-white flex items-center gap-2">
-                            <Trophy className="text-lime-400" size={21} /> Ranking de jugadores
-                        </h2>
-                        <p className="text-xs text-slate-400 mt-1">Inscripciones confirmadas · Cuenta aunque no se haya tomado lista.</p>
-                    </div>
-                    <div className="flex gap-3 text-xs">
-                        <span className="rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 text-slate-300">
-                            Jugadores: <strong className="text-white">{rankingResponse?.total_jugadores ?? 0}</strong>
-                        </span>
-                        <span className="rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 text-slate-300">
-                            Participaciones: <strong className="text-lime-400">{rankingResponse?.total_participaciones ?? 0}</strong>
-                        </span>
-                    </div>
-                </div>
-                {isRankingLoading ? (
-                    <div className="py-8 flex justify-center"><FootballSpinner /></div>
-                ) : rankingRows.length ? (
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-sm">
-                            <thead>
-                                <tr className="text-left text-[10px] uppercase tracking-wider text-slate-500 border-b border-slate-800">
-                                    <th className="py-3 px-2">Puesto</th>
-                                    <th className="py-3 px-2">Jugador</th>
-                                    <th className="py-3 px-2 text-center">Pichangas asistidas</th>
-                                    <th className="py-3 px-2">Última participación</th>
-                                </tr>
-                            </thead>
-                            <tbody className="divide-y divide-slate-800/80">
-                                {rankingRows.map((player: any) => (
-                                    <tr key={player.user_id} className="hover:bg-white/[0.03]">
-                                        <td className="py-3 px-2 font-black text-lime-400">#{player.position}</td>
-                                        <td className="py-3 px-2">
-                                            <span className="font-bold text-white">{player.user_name}</span>
-                                            {player.nickname && <span className="block text-[11px] text-slate-500">"{player.nickname}"</span>}
-                                        </td>
-                                        <td className="py-3 px-2 text-center">
-                                            <span className="inline-flex min-w-10 justify-center rounded-lg bg-emerald-500/15 px-3 py-1.5 font-black text-emerald-300">{player.participaciones}</span>
-                                        </td>
-                                        <td className="py-3 px-2 text-xs text-slate-400">{player.ultima_pichanga ? new Date(player.ultima_pichanga).toLocaleDateString('es-PE') : '—'}</td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-                ) : (
-                    <p className="py-8 text-center text-sm text-slate-400">Todavía no hay asistencias registradas para elaborar el ranking.</p>
-                )}
-            </section>
 
             {/* KPIs Estadísticos */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
