@@ -106,7 +106,7 @@ Route::middleware(['auth:sanctum', 'inactive.member'])->group(function () {
         
         Route::post('/confirmaciones/{id}/attendance', [\App\Http\Controllers\AttendanceController::class, 'mark']);
         Route::post('/convocatorias/{id}/attendance-batch', [\App\Http\Controllers\AttendanceController::class, 'batchMark']);
-        Route::get('/admin/attendance-ranking', [\\App\\Http\\Controllers\\AttendanceController::class, 'ranking']);
+        Route::get('/admin/attendance-ranking', [\App\Http\Controllers\AttendanceController::class, 'ranking']);
         Route::get('/admin/attendance-report', [\App\Http\Controllers\AttendanceController::class, 'report']);
 
         Route::post('/posts', [PostController::class, 'store']);
