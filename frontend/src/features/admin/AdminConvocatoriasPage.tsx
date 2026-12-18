@@ -1021,7 +1021,6 @@ export const AdminConvocatoriasPage = () => {
                                     type="button"
                                     onClick={() => {
                                         setWeekdayFilter(day);
-                                        setViewScope('activas');
                                         setPage(1);
                                     }}
                                     className={`min-h-10 min-w-[76px] px-3 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all border ${
