@@ -446,7 +446,7 @@ const TeamsList = ({ convocatoriaId }: { convocatoriaId: number }) => {
 
 export const AdminConvocatoriasPage = () => {
     const [page, setPage] = useState(1);
-    const { data: response, isLoading, isError, refetch } = useConvocatorias(page, 30, { summary: true });
+    const { data: response, isLoading, isError, refetch } = useConvocatorias(page, 100);
     const { mutate: crear, isPending: isCreating } = useCreateConvocatoria();
     const { mutate: eliminar } = useDeleteConvocatoria();
     const { mutate: sortear, isPending: isSorting } = useSortearEquipos();
@@ -460,7 +460,8 @@ export const AdminConvocatoriasPage = () => {
     const [attendanceDialogId, setAttendanceDialogId] = useState<number | null>(null);
     const [editingId, setEditingId] = useState<number | null>(null);
     const [searchTerm, setSearchTerm] = useState('');
-    const [statusFilter, setStatusFilter] = useState<'todas' | 'abierta' | 'cerrada' | 'completada' | 'cancelada' | 'martes' | 'jueves' | 'sabado'>('abierta');
+    const [viewScope, setViewScope] = useState<'activas' | 'historial'>('activas');
+    const [weekdayFilter, setWeekdayFilter] = useState<'todos' | 'martes' | 'jueves' | 'sabado'>('todos');
     const [filterDate, setFilterDate] = useState<string>('');
     const [showRecurringDialog, setShowRecurringDialog] = useState(false);
 
@@ -491,29 +492,21 @@ export const AdminConvocatoriasPage = () => {
         return { total: convs.length, abiertas, completadas, totalConfirmados };
     }, [convs]);
 
-    // Filtrar convocatorias
+    // Filtrar convocatorias: las vistas por día muestran activas por defecto;
+    // el historial conserva todos los estados y permite filtrar por el mismo día.
     const filteredConvs = useMemo(() => {
         return convs.filter(c => {
-            if (filterDate && c.match_date !== filterDate) {
-                return false;
+            if (viewScope === 'activas' && c.status !== 'abierta') return false;
+
+            if (weekdayFilter !== 'todos') {
+                const [year, month, day] = (c.match_date || '').split('-').map(Number);
+                if (!year || !month || !day) return false;
+                const matchDay = new Date(year, month - 1, day).getDay();
+                const expectedDay = weekdayFilter === 'martes' ? 2 : weekdayFilter === 'jueves' ? 4 : 6;
+                if (matchDay !== expectedDay) return false;
             }
 
-            if (statusFilter !== 'todas') {
-                if (statusFilter === 'completada' && c.status !== 'completada' && c.status !== 'cerrada') return false;
-                if (statusFilter === 'abierta' && c.status !== 'abierta') return false;
-                if (statusFilter === 'martes') {
-                    const d = new Date(c.match_date + 'T12:00:00');
-                    if (d.getDay() !== 2) return false;
-                }
-                if (statusFilter === 'jueves') {
-                    const d = new Date(c.match_date + 'T12:00:00');
-                    if (d.getDay() !== 4) return false;
-                }
-                if (statusFilter === 'sabado') {
-                    const d = new Date(c.match_date + 'T12:00:00');
-                    if (d.getDay() !== 6) return false;
-                }
-            }
+            if (filterDate && c.match_date !== filterDate) return false;
 
             if (searchTerm.trim() !== '') {
                 const term = searchTerm.toLowerCase();
@@ -521,12 +514,12 @@ export const AdminConvocatoriasPage = () => {
                 const location = (c.location || '').toLowerCase();
                 const rival = (c.rival || '').toLowerCase();
                 const date = (c.match_date || '').toLowerCase();
-                return title.includes(term) || location.includes(term) || rival.includes(term) || date.includes(term);
+                if (!(title.includes(term) || location.includes(term) || rival.includes(term) || date.includes(term))) return false;
             }
 
             return true;
         }).sort((a, b) => (a.match_date || '').localeCompare(b.match_date || ''));
-    }, [convs, statusFilter, filterDate, searchTerm]);
+    }, [convs, viewScope, weekdayFilter, filterDate, searchTerm]);
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -988,69 +981,64 @@ export const AdminConvocatoriasPage = () => {
             {/* Barra de Búsqueda y Filtros */}
             <div className="bg-white dark:bg-slate-900 p-4 md:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
                 <div className="flex flex-col lg:flex-row gap-4 justify-between items-stretch lg:items-center">
-                    {/* Tabs de Estado */}
-                    <div className="flex flex-wrap items-center gap-2 bg-slate-100 dark:bg-slate-950 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800">
-                        <button
-                            onClick={() => setStatusFilter('todas')}
-                            className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
-                                statusFilter === 'todas'
-                                    ? 'bg-slate-900 dark:bg-slate-800 text-white shadow-md'
-                                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                            }`}
-                        >
-                            Todas ({convs.length})
-                        </button>
-                        <button
-                            onClick={() => setStatusFilter('abierta')}
-                            className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 ${
-                                statusFilter === 'abierta'
-                                    ? 'bg-emerald-500 text-white shadow-md'
-                                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                            }`}
-                        >
-                            <span className="w-2 h-2 rounded-full bg-emerald-300 animate-ping"></span>
-                            Abiertas ({stats.abiertas})
-                        </button>
-                        <button
-                            onClick={() => setStatusFilter('martes')}
-                            className={`px-3 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
-                                statusFilter === 'martes'
-                                    ? 'bg-emerald-500 text-slate-950 font-black shadow-md'
-                                    : 'text-slate-600 dark:text-slate-400 hover:text-emerald-400'
-                            }`}
-                        >
-                            Martes
-                        </button>
-                        <button
-                            onClick={() => setStatusFilter('jueves')}
-                            className={`px-3 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
-                                statusFilter === 'jueves'
-                                    ? 'bg-lime-400 text-slate-950 font-black shadow-md'
-                                    : 'text-slate-600 dark:text-slate-400 hover:text-lime-400'
-                            }`}
-                        >
-                            Jueves
-                        </button>
-                        <button
-                            onClick={() => setStatusFilter('sabado')}
-                            className={`px-3 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
-                                statusFilter === 'sabado'
-                                    ? 'bg-amber-400 text-slate-950 font-black shadow-md'
-                                    : 'text-slate-600 dark:text-slate-400 hover:text-amber-400'
-                            }`}
-                        >
-                            Sábados
-                        </button>
-                        <button
-                            onClick={() => setStatusFilter('completada')}
-                            className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
-                                statusFilter === 'completada'
-                                    ? 'bg-slate-600 text-white shadow-md'
-                                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                            }`}
-                        >
-                            Finalizadas ({stats.completadas})
-                        </button>
+                    {/* Alcance del listado y filtros por día */}
+                    <div className="flex flex-col gap-3 flex-1">
+                        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+                            <button
+                                type="button"
+                                onClick={() => setViewScope('activas')}
+                                className={`min-h-10 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all border ${
+                                    viewScope === 'activas'
+                                        ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow-md'
+                                        : 'bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800'
+                                }`}
+                            >
+                                Activas / pendientes ({stats.abiertas})
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setViewScope('historial')}
+                                className={`min-h-10 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all border ${
+                                    viewScope === 'historial'
+                                        ? 'bg-lime-400 text-slate-950 border-lime-300 shadow-md'
+                                        : 'bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800'
+                                }`}
+                            >
+                                Todo el historial ({stats.total})
+                            </button>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-[10px] font-black uppercase tracking-wider text-slate-500 px-1">Día:</span>
+                            {([
+                                ['todos', 'Todos'],
+                                ['martes', 'Martes'],
+                                ['jueves', 'Jueves'],
+                                ['sabado', 'Sábados']
+                            ] as const).map(([day, label]) => (
+                                <button
+                                    key={day}
+                                    type="button"
+                                    onClick={() => {
+                                        setWeekdayFilter(day);
+                                        setViewScope('activas');
+                                        setPage(1);
+                                    }}
+                                    className={`min-h-10 min-w-[76px] px-3 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all border ${
+                                        weekdayFilter === day
+                                            ? 'bg-lime-400 text-slate-950 border-lime-300 shadow-md'
+                                            : 'bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-lime-400/50'
+                                    }`}
+                                >
+                                    {label}
+                                </button>
+                            ))}
+                            {viewScope === 'historial' && (
+                                <span className="text-[10px] font-bold text-lime-500 uppercase tracking-wider">
+                                    Incluye todas las pichangas del día seleccionado
+                                </span>
+                            )}
+                        </div>
                     </div>
 
                     {/* Filtro por Fecha y Buscador */}
