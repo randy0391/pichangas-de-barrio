@@ -7,6 +7,7 @@ use App\Models\Multa;
 use App\Models\Convocatoria;
 use App\Helpers\ImageHelper;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class AttendanceController extends Controller
 {
@@ -145,7 +146,7 @@ class AttendanceController extends Controller
 
         // Cuenta las inscripciones confirmadas, aunque la asistencia no se haya marcado.
         // DISTINCT cuenta como máximo una pichanga por jugador y convocatoria.
-        $ranking = Illuminate\Support\Facades\DB::table('confirmaciones as c')
+        $ranking = DB::table('confirmaciones as c')
             ->join('users as u', 'u.id', '=', 'c.user_id')
             ->join('convocatorias as cv', 'cv.id', '=', 'c.convocatoria_id')
             ->where('c.status', 'confirmado')
