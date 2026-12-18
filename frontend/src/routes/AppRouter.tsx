@@ -83,7 +83,7 @@ export const AppRouter = () => {
 
         {/* Protected: Admin */}
         <Route element={<ProtectedRoute requireAdmin><AdminLayout /></ProtectedRoute>}>
-          <Route path="/admin" element={<AdminDashboardPage />} />
+          <Route path="/admin" element={<AdminConvocatoriasPage />} />\n          <Route path="/admin/panel" element={<AdminDashboardPage />} />
           <Route path="/admin/convocatorias" element={<AdminConvocatoriasPage />} />
           <Route path="/admin/miembros" element={<AdminMembersPage />} />
           <Route path="/admin/reactivaciones" element={<AdminReactivationRequestsPage />} />
