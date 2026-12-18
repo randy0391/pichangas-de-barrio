@@ -143,12 +143,12 @@ class AttendanceController extends Controller
             return response()->json(['message' => 'Unauthorized'], 403);
         }
 
-        // Una pichanga cuenta una sola vez por jugador, únicamente si fue presente o tardanza.
-        // DISTINCT evita duplicar participaciones si existieran confirmaciones repetidas.
-        $ranking = \Illuminate\Support\Facades\DB::table('confirmaciones as c')
+        // Cuenta las inscripciones confirmadas, aunque la asistencia no se haya marcado.
+        // DISTINCT cuenta como máximo una pichanga por jugador y convocatoria.
+        $ranking = Illuminate\Support\Facades\DB::table('confirmaciones as c')
             ->join('users as u', 'u.id', '=', 'c.user_id')
             ->join('convocatorias as cv', 'cv.id', '=', 'c.convocatoria_id')
-            ->whereIn('c.attendance', ['presente', 'tardanza'])
+            ->where('c.status', 'confirmado')
             ->select(
                 'u.id as user_id',
                 'u.nombres',
