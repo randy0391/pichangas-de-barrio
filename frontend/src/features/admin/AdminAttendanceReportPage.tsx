@@ -239,7 +239,7 @@ export const AdminAttendanceReportPage = () => {
                         <h2 className="text-lg md:text-xl font-black text-white flex items-center gap-2">
                             <Trophy className="text-lime-400" size={21} /> Ranking de jugadores
                         </h2>
-                        <p className="text-xs text-slate-400 mt-1">Pichangas realmente asistidas · Presente y tardanza cuentan; faltas y pendientes no.</p>
+                        <p className="text-xs text-slate-400 mt-1">Inscripciones confirmadas · Cuenta aunque no se haya tomado lista.</p>
                     </div>
                     <div className="flex gap-3 text-xs">
                         <span className="rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 text-slate-300">
