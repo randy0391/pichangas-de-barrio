@@ -124,14 +124,6 @@ export const AdminPlayerRankingPage = () => {
     return labels[type] || type.replace(/_/g, ' ').replace(/^./, (s) => s.toUpperCase());
   };
 
-  const movementText = () => [
-    'HISTORIAL DE MOVIMIENTOS - PICHANGAS DE BARRIO',
-    `Jugador: ${transactionsQuery.data?.user?.name || ''}`,
-    `Saldo actual: ${money(transactionsQuery.data?.user?.balance)}`,
-    '',
-    ...transactions.map((tx) => `${dateLabel(tx.created_at)} | ${transactionLabel(tx.type)} | ${money(tx.amount)} | ${tx.status || 'registrado'} | ${tx.description || ''} | Saldo: ${money(tx.balance_after)}`),
-  ].join('\n');
-
   const downloadMovementImage = () => {
     const player = transactionsQuery.data?.user;
     if (!player || transactions.length === 0) return;
