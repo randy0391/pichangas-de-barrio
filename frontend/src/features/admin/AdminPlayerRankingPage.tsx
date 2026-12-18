@@ -132,6 +132,128 @@ export const AdminPlayerRankingPage = () => {
     ...transactions.map((tx) => `${dateLabel(tx.created_at)} | ${transactionLabel(tx.type)} | ${money(tx.amount)} | ${tx.status || 'registrado'} | ${tx.description || ''} | Saldo: ${money(tx.balance_after)}`),
   ].join('\n');
 
+  const downloadMovementImage = () => {
+    const player = transactionsQuery.data?.user;
+    if (!player || transactions.length === 0) return;
+
+    const canvas = document.createElement('canvas');
+    const width = 1200;
+    const padding = 64;
+    const contentWidth = width - padding * 2;
+    const rowHeight = 76;
+    const headerHeight = 360;
+    const canvasHeight = headerHeight + transactions.length * rowHeight + 100;
+    canvas.width = width;
+    canvas.height = canvasHeight;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      toast.error('No se pudo generar la captura en este dispositivo.');
+      return;
+    }
+
+    ctx.fillStyle = '#070b14';
+    ctx.fillRect(0, 0, width, canvasHeight);
+
+    const roundedRect = (x: number, y: number, w: number, h: number, radius: number) => {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, radius);
+    };
+
+    ctx.fillStyle = '#a5e900';
+    ctx.font = '800 22px Arial, sans-serif';
+    ctx.fillText('PICHANGAS DE BARRIO FC', padding, 72);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 42px Arial, sans-serif';
+    ctx.fillText('HISTORIAL DE MOVIMIENTOS', padding, 132);
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '24px Arial, sans-serif';
+    ctx.fillText('Reporte individual de billetera', padding, 174);
+
+    roundedRect(padding, 210, contentWidth, 112, 18);
+    ctx.fillStyle = '#111b2b';
+    ctx.fill();
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = 'bold 18px Arial, sans-serif';
+    ctx.fillText('JUGADOR', padding + 28, 250);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 28px Arial, sans-serif';
+    const playerName = player.name.length > 42 ? player.name.slice(0, 39) + '...' : player.name;
+    ctx.fillText(playerName, padding + 28, 290);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = 'bold 18px Arial, sans-serif';
+    ctx.fillText('SALDO ACTUAL', width - padding - 28, 250);
+    ctx.fillStyle = '#a5e900';
+    ctx.font = 'bold 30px Arial, sans-serif';
+    ctx.fillText(money(player.balance), width - padding - 28, 290);
+    ctx.textAlign = 'left';
+
+    const tableY = headerHeight;
+    roundedRect(padding, tableY, contentWidth, 62, 12);
+    ctx.fillStyle = '#172338';
+    ctx.fill();
+    const cols = { date: padding + 22, type: padding + 230, amount: padding + 405, description: padding + 590, balance: width - padding - 22 };
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = 'bold 16px Arial, sans-serif';
+    ctx.fillText('FECHA', cols.date, tableY + 38);
+    ctx.fillText('MOVIMIENTO', cols.type, tableY + 38);
+    ctx.fillText('MONTO', cols.amount, tableY + 38);
+    ctx.fillText('CONCEPTO', cols.description, tableY + 38);
+    ctx.textAlign = 'right';
+    ctx.fillText('SALDO', cols.balance, tableY + 38);
+    ctx.textAlign = 'left';
+
+    const truncate = (value: string, max: number) => value.length > max ? value.slice(0, max - 1) + '…' : value;
+    transactions.forEach((tx, index) => {
+      const y = tableY + 62 + index * rowHeight;
+      ctx.fillStyle = index % 2 === 0 ? '#0d1523' : '#0a111d';
+      ctx.fillRect(padding, y, contentWidth, rowHeight);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '17px Arial, sans-serif';
+      ctx.fillText(truncate(dateLabel(tx.created_at), 19), cols.date, y + 44);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 17px Arial, sans-serif';
+      ctx.fillText(truncate(transactionLabel(tx.type), 17), cols.type, y + 44);
+      ctx.fillStyle = Number(tx.amount) < 0 ? '#fda4af' : '#6ee7b7';
+      ctx.font = 'bold 17px Arial, sans-serif';
+      ctx.fillText(truncate(money(tx.amount), 15), cols.amount, y + 44);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '16px Arial, sans-serif';
+      ctx.fillText(truncate(tx.description || '—', 32), cols.description, y + 44);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 17px Arial, sans-serif';
+      ctx.fillText(money(tx.balance_after), cols.balance, y + 44);
+      ctx.textAlign = 'left';
+      ctx.strokeStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.moveTo(padding, y + rowHeight);
+      ctx.lineTo(width - padding, y + rowHeight);
+      ctx.stroke();
+    });
+
+    const footerY = tableY + 62 + transactions.length * rowHeight + 48;
+    ctx.fillStyle = '#64748b';
+    ctx.font = '16px Arial, sans-serif';
+    ctx.fillText(`Total: ${transactions.length} movimientos · Generado: ${new Date().toLocaleString('es-PE')}`, padding, footerY);
+
+    canvas.toBlob((blob) => {
+      if (!blob) {
+        toast.error('No se pudo generar la imagen.');
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `historial_movimientos_${selectedPlayerId}.png`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      toast.success('Captura PNG descargada. Ya puedes compartirla por WhatsApp.');
+    }, 'image/png');
+  };
+
   const backToMenu = () => setView('home');
 
   return (
@@ -229,8 +351,8 @@ export const AdminPlayerRankingPage = () => {
                   <div><p className="text-[10px] font-bold uppercase text-slate-400">Saldo actual</p><p className="text-2xl font-black text-lime-300 tabular-nums">{money(transactionsQuery.data?.user?.balance)}</p></div>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <button type="button" disabled={!transactions.length} onClick={() => copyText(movementText(),'Historial de movimientos')} className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-lime-400 px-4 text-xs font-black text-slate-950 disabled:opacity-40"><Copy size={15} /> Copiar historial</button>
-                  <button type="button" disabled={!transactions.length} onClick={() => downloadCsv(`movimientos_jugador_${selectedPlayerId}.csv`,['Fecha','Tipo','Monto','Estado','Concepto','Saldo después','Aprobado por'],transactions.map(tx => [dateLabel(tx.created_at),transactionLabel(tx.type),tx.amount,tx.status,tx.description,tx.balance_after,tx.approver_name]))} className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 text-xs font-black text-emerald-300 disabled:opacity-40"><Download size={15} /> Descargar CSV</button>
+                  <button type="button" disabled={!transactions.length} onClick={downloadMovementImage} className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-lime-400 px-4 text-xs font-black text-slate-950 transition hover:bg-lime-300 disabled:opacity-40"><FileText size={16} /> Generar captura PNG</button>
+                  <button type="button" disabled={!transactions.length} onClick={() => downloadCsv(`movimientos_jugador_${selectedPlayerId}.csv`,['Fecha','Tipo','Monto','Estado','Concepto','Saldo después','Aprobado por'],transactions.map(tx => [dateLabel(tx.created_at),transactionLabel(tx.type),tx.amount,tx.status,tx.description,tx.balance_after,tx.approver_name]))} className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 text-xs font-black text-emerald-300 disabled:opacity-40"><Download size={15} /> Descargar CSV</button>
                 </div>
                 {transactions.length ? <div className="overflow-x-auto rounded-xl border border-slate-800"><table className="w-full min-w-[680px] text-sm"><thead className="bg-slate-900 text-[10px] uppercase tracking-wide text-slate-400"><tr><th className="px-3 py-3 text-left">Fecha</th><th className="px-3 py-3 text-left">Movimiento</th><th className="px-3 py-3 text-right">Monto</th><th className="px-3 py-3 text-left">Estado</th><th className="px-3 py-3 text-left">Concepto</th><th className="px-3 py-3 text-right">Saldo después</th></tr></thead><tbody className="divide-y divide-slate-800">{transactions.map(tx => <tr key={tx.id} className="hover:bg-white/[0.025]"><td className="whitespace-nowrap px-3 py-3 text-xs text-slate-400">{dateLabel(tx.created_at)}</td><td className="px-3 py-3"><span className="inline-flex items-center gap-1.5 font-bold text-white">{Number(tx.amount) >= 0 ? <ArrowDownLeft size={14} className="text-emerald-400" /> : <ArrowUpRight size={14} className="text-rose-400" />}{transactionLabel(tx.type)}</span></td><td className={`px-3 py-3 text-right font-black tabular-nums ${Number(tx.amount) < 0 ? 'text-rose-300' : 'text-emerald-300'}`}>{money(tx.amount)}</td><td className="px-3 py-3 text-xs text-slate-300">{tx.status || 'registrado'}</td><td className="max-w-[220px] px-3 py-3 text-xs text-slate-400">{tx.description || '—'}</td><td className="px-3 py-3 text-right font-bold text-white tabular-nums">{money(tx.balance_after)}</td></tr>)}</tbody></table></div> : <div className="rounded-xl border border-dashed border-slate-700 py-10 text-center"><FileText className="mx-auto mb-2 text-slate-500" /><p className="text-sm text-slate-400">Este jugador todavía no tiene movimientos registrados.</p></div>}
               </div>
