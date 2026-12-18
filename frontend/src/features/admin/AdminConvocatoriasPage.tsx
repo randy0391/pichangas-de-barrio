@@ -446,7 +446,7 @@ const TeamsList = ({ convocatoriaId }: { convocatoriaId: number }) => {
 
 export const AdminConvocatoriasPage = () => {
     const [page, setPage] = useState(1);
-    const { data: response, isLoading, isError, refetch } = useConvocatorias(page, 100);
+    const { data: response, isLoading, isError, refetch } = useConvocatorias(page, 100, { summary: true });
     const { mutate: crear, isPending: isCreating } = useCreateConvocatoria();
     const { mutate: eliminar } = useDeleteConvocatoria();
     const { mutate: sortear, isPending: isSorting } = useSortearEquipos();
