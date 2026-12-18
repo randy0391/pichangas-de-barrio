@@ -153,26 +153,32 @@ export const AdminPlayerRankingPage = () => {
       </header>
 
       {view === 'home' && (
-        <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <section className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
           <button type="button" onClick={() => setView('ranking')}
-            className="group min-h-36 rounded-2xl border border-lime-400/25 bg-slate-950/85 p-5 text-left transition-all hover:-translate-y-0.5 hover:border-lime-400/60 hover:bg-slate-900">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-lime-400/30 bg-lime-400/10 text-lime-300"><Trophy size={22} /></div>
-            <div className="mt-4 flex items-center justify-between gap-3">
-              <div><h2 className="font-black text-white">Ranking de jugadores</h2><p className="mt-1 text-xs text-slate-400">Quiénes se inscribieron a más pichangas.</p></div>
-              <ChevronRight className="shrink-0 text-lime-400 transition-transform group-hover:translate-x-1" />
+            className="group flex aspect-square min-w-0 flex-col items-center justify-between rounded-2xl border border-lime-400/25 bg-slate-950/85 p-3 text-center transition-all hover:-translate-y-0.5 hover:border-lime-400/60 hover:bg-slate-900 sm:p-4">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-lime-400/30 bg-lime-400/10 text-lime-300 sm:h-12 sm:w-12"><Trophy size={22} /></div>
+            <div className="flex min-h-0 flex-1 flex-col items-center justify-center px-1">
+              <h2 className="text-sm font-black leading-tight text-white sm:text-base">Ranking de jugadores</h2>
+              <p className="mt-2 text-[10px] leading-snug text-slate-400 sm:text-xs">Quiénes se inscribieron a más pichangas.</p>
             </div>
+            <ChevronRight className="shrink-0 rotate-90 text-lime-400 transition-transform group-hover:translate-y-1" />
           </button>
           <button type="button" onClick={() => setView('movements')}
-            className="group min-h-36 rounded-2xl border border-emerald-400/25 bg-slate-950/85 p-5 text-left transition-all hover:-translate-y-0.5 hover:border-emerald-400/60 hover:bg-slate-900">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-400/30 bg-emerald-400/10 text-emerald-300"><Wallet size={22} /></div>
-            <div className="mt-4 flex items-center justify-between gap-3">
-              <div><h2 className="font-black text-white">Movimientos por jugador</h2><p className="mt-1 text-xs text-slate-400">Historial de recargas, pagos, multas, devoluciones y ajustes.</p></div>
-              <ChevronRight className="shrink-0 text-emerald-400 transition-transform group-hover:translate-x-1" />
+            className="group flex aspect-square min-w-0 flex-col items-center justify-between rounded-2xl border border-emerald-400/25 bg-slate-950/85 p-3 text-center transition-all hover:-translate-y-0.5 hover:border-emerald-400/60 hover:bg-slate-900 sm:p-4">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-400/30 bg-emerald-400/10 text-emerald-300 sm:h-12 sm:w-12"><Wallet size={22} /></div>
+            <div className="flex min-h-0 flex-1 flex-col items-center justify-center px-1">
+              <h2 className="text-sm font-black leading-tight text-white sm:text-base">Movimientos por jugador</h2>
+              <p className="mt-2 text-[10px] leading-snug text-slate-400 sm:text-xs">Recargas, pagos, multas, devoluciones y ajustes.</p>
             </div>
+            <ChevronRight className="shrink-0 rotate-90 text-emerald-400 transition-transform group-hover:translate-y-1" />
           </button>
-          <div className="min-h-36 rounded-2xl border border-slate-800 bg-slate-950/55 p-5 opacity-75">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-slate-400"><CalendarDays size={22} /></div>
-            <div className="mt-4"><h2 className="font-black text-slate-200">Reportes de convocatorias</h2><p className="mt-1 text-xs text-slate-500">Próximamente: resumen de inscripciones y actividad.</p></div>
+          <div className="flex aspect-square min-w-0 flex-col items-center justify-between rounded-2xl border border-slate-800 bg-slate-950/55 p-3 text-center opacity-75 sm:p-4">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-slate-400 sm:h-12 sm:w-12"><CalendarDays size={22} /></div>
+            <div className="flex min-h-0 flex-1 flex-col items-center justify-center px-1">
+              <h2 className="text-sm font-black leading-tight text-slate-200 sm:text-base">Reportes de convocatorias</h2>
+              <p className="mt-2 text-[10px] leading-snug text-slate-500 sm:text-xs">Próximamente: resumen de inscripciones y actividad.</p>
+            </div>
+            <CalendarDays size={16} className="shrink-0 text-slate-600" />
           </div>
         </section>
       )}
