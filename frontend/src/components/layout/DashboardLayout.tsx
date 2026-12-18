@@ -28,6 +28,7 @@ const adminSections: SidebarSection[] = [
       { name: 'Multas', path: '/admin/multas', icon: AlertCircle },
       { name: 'Billeteras', path: '/admin/billeteras', icon: Wallet },
       { name: 'Asistencias', path: '/admin/asistencias', icon: ClipboardCheck },
+      { name: 'Ranking de jugadores', path: '/admin/ranking', icon: Award },
     ]
   },
   {
