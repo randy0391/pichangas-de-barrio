@@ -460,7 +460,7 @@ export const AdminConvocatoriasPage = () => {
     const [attendanceDialogId, setAttendanceDialogId] = useState<number | null>(null);
     const [editingId, setEditingId] = useState<number | null>(null);
     const [searchTerm, setSearchTerm] = useState('');
-    const [statusFilter, setStatusFilter] = useState<'todas' | 'abierta' | 'cerrada' | 'completada' | 'cancelada' | 'martes' | 'jueves' | 'sabado'>('todas');
+    const [statusFilter, setStatusFilter] = useState<'todas' | 'abierta' | 'cerrada' | 'completada' | 'cancelada' | 'martes' | 'jueves' | 'sabado'>('abierta');
     const [filterDate, setFilterDate] = useState<string>('');
     const [showRecurringDialog, setShowRecurringDialog] = useState(false);
 
@@ -525,7 +525,7 @@ export const AdminConvocatoriasPage = () => {
             }
 
             return true;
-        });
+        }).sort((a, b) => (a.match_date || '').localeCompare(b.match_date || ''));
     }, [convs, statusFilter, filterDate, searchTerm]);
 
     const handleSubmit = (e: React.FormEvent) => {
