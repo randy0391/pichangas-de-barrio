@@ -21,7 +21,7 @@ const adminSections: SidebarSection[] = [
   {
     title: 'GESTION',
     links: [
-      { name: 'Dashboard', path: '/admin', icon: LayoutDashboard },
+      { name: 'Panel', path: '/admin/panel', icon: LayoutDashboard },
       { name: 'Convocatorias', path: '/admin/convocatorias', icon: Trophy },
       { name: 'Miembros', path: '/admin/miembros', icon: Users },
       { name: 'Reactivaciones', path: '/admin/reactivaciones', icon: ShieldCheck },
@@ -87,7 +87,7 @@ const userMobileTabs = [
 ];
 
 const adminMobileTabs = [
-  { name: 'Panel', path: '/admin', icon: LayoutDashboard },
+  { name: 'Panel', path: '/admin/panel', icon: LayoutDashboard },
   { name: 'Pichangas', path: '/admin/convocatorias', icon: Trophy },
   { name: 'Billeteras', path: '/admin/billeteras', icon: Wallet },
   { name: 'Perfil', path: '/perfil', icon: User },
