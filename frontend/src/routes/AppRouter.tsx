@@ -38,6 +38,7 @@ const AdminGalleryDetailPage = React.lazy(() => import('@/features/admin/AdminGa
 const AdminMembersPage = React.lazy(() => import('@/features/admin/AdminMembersPage').then(m => ({ default: m.AdminMembersPage })));
 const AdminFinesPage = React.lazy(() => import('@/features/admin/AdminFinesPage').then(m => ({ default: m.AdminFinesPage })));
 const AdminAttendanceReportPage = React.lazy(() => import('@/features/admin/AdminAttendanceReportPage').then(m => ({ default: m.AdminAttendanceReportPage })));
+const AdminPlayerRankingPage = React.lazy(() => import('@/features/admin/AdminPlayerRankingPage').then(m => ({ default: m.AdminPlayerRankingPage })));
 const AdminWalletsPage = React.lazy(() => import('@/features/admin/AdminWalletsPage').then(m => ({ default: m.AdminWalletsPage })));
 
 // Smart redirect: authenticated users go to dashboard, guests see login
@@ -89,6 +90,7 @@ export const AppRouter = () => {
           <Route path="/admin/multas" element={<AdminFinesPage />} />
           <Route path="/admin/billeteras" element={<AdminWalletsPage />} />
           <Route path="/admin/asistencias" element={<AdminAttendanceReportPage />} />
+          <Route path="/admin/ranking" element={<AdminPlayerRankingPage />} />
           <Route path="/admin/noticias" element={<AdminPostsPage />} />
           <Route path="/admin/eventos" element={<AdminEventsPage />} />
           <Route path="/admin/galeria" element={<AdminGalleriesPage />} />
