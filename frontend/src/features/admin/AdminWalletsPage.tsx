@@ -223,11 +223,25 @@ export const AdminWalletsPage = () => {
   const queryClient = useQueryClient();
 
   // Queries
-  const { data: pendingData, isLoading: loadingPending } = useQuery<{ data: WalletTransaction[] }>({
+  const { data: pendingData, isLoading: loadingPending } = useQuery<{
+    data: WalletTransaction[];
+    balancesByUser: Record<number, string>;
+  }>({
     queryKey: ['admin-wallets-pending'],
     queryFn: async () => {
-      const res = await api.get('/admin/wallets/pending');
-      return (res.data as any).data ? res.data : { data: res.data };
+      const [pendingRes, walletsRes] = await Promise.all([
+        api.get('/admin/wallets/pending'),
+        api.get('/admin/wallets', { params: { all: true, per_page: 500 } })
+      ]);
+      const pendingTransactions: WalletTransaction[] = (pendingRes.data as any).data
+        ? (pendingRes.data as any).data
+        : pendingRes.data;
+      const wallets: WalletType[] = (walletsRes.data as any).data || [];
+      const balancesByUser = wallets.reduce<Record<number, string>>((acc, wallet) => {
+        acc[wallet.user_id] = wallet.balance || '0';
+        return acc;
+      }, {});
+      return { data: pendingTransactions, balancesByUser };
     },
     enabled: activeTab === 'pending'
   });
@@ -860,9 +874,12 @@ export const AdminWalletsPage = () => {
                     <div>
                       <p className="text-xs text-slate-400 font-semibold uppercase">Jugador</p>
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-base font-bold text-white leading-tight truncate">
+                        <p className="text-base font-bold text-white leading-tight truncate min-w-0">
                           {tx.user?.name || 'Desconocido'}
                         </p>
+                        <span className="shrink-0 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 text-[10px] sm:text-xs font-black text-emerald-300 tabular-nums">
+                          Saldo: S/ {parseFloat(pendingData?.balancesByUser?.[tx.user_id] || '0').toFixed(2)}
+                        </span>
                         {tx.user?.name && (
                           <button
                             type="button"
