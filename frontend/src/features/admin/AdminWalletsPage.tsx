@@ -1423,7 +1423,10 @@ export const AdminWalletsPage = () => {
                 playerHistoryData.transactions.map((tx) => {
                   const typeInfo = getTypeLabel(tx.type);
                   const numAmount = parseFloat(tx.amount);
-                  const isPositive = numAmount > 0;
+                  const isRejected = tx.status === 'rechazado';
+                  const isPending = tx.status === 'pendiente';
+                  const isCredited = tx.status === 'aprobado' && numAmount > 0;
+                  const isPositive = !isRejected && numAmount > 0;
                   return (
                     <div
                       key={tx.id}
@@ -1431,8 +1434,11 @@ export const AdminWalletsPage = () => {
                     >
                       <div className="space-y-1">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${typeInfo.color} uppercase`}>
-                            {typeInfo.label}
+                          <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${isRejected ? 'bg-red-500/10 text-red-400 border-red-500/30' : isPending ? 'bg-amber-500/10 text-amber-400 border-amber-500/30' : typeInfo.color} uppercase`}>
+                            {isRejected ? 'Solicitud de recarga rechazada' : isPending ? 'Recarga pendiente de validar' : typeInfo.label}
+                          </span>
+                          <span className={`text-[10px] font-black px-2 py-0.5 rounded-full border ${isRejected ? 'border-red-500/30 text-red-400 bg-red-500/5' : isPending ? 'border-amber-500/30 text-amber-400 bg-amber-500/5' : 'border-emerald-500/30 text-emerald-400 bg-emerald-500/5'}`}>
+                            {isRejected ? 'NO ACREDITADA' : isPending ? 'PENDIENTE' : 'APROBADA'}
                           </span>
                           <span className="text-xs text-slate-500 font-mono">
                             {new Date(tx.created_at).toLocaleDateString('es-PE', { 
@@ -1458,18 +1464,28 @@ export const AdminWalletsPage = () => {
                       {/* Right amount and balance after */}
                       <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-800/60 shrink-0">
                         <div className="flex items-center gap-1.5">
-                          {isPositive ? (
+                          {isCredited ? (
                             <ArrowUpCircle className="h-4 w-4 text-lime-400" />
                           ) : (
-                            <ArrowDownCircle className="h-4 w-4 text-red-400" />
+                            <ArrowDownCircle className={`h-4 w-4 ${isRejected ? 'text-red-400' : isPending ? 'text-amber-400' : 'text-red-400'}`} />
                           )}
-                          <span className={`text-lg font-black font-mono ${isPositive ? 'text-lime-400' : 'text-red-400'}`}>
-                            {isPositive ? '+' : ''}S/ {numAmount.toFixed(2)}
+                          <span className={`text-lg font-black font-mono ${isCredited ? 'text-lime-400' : isRejected ? 'text-red-400' : isPending ? 'text-amber-400' : 'text-red-400'}`}>
+                            {isRejected ? 'S/ ' : isCredited ? '+S/ ' : isPending ? 'Por validar: S/ ' : 'S/ '}{numAmount.toFixed(2)}
                           </span>
                         </div>
                         <span className="text-[11px] text-slate-500 font-mono">
                           Saldo final: S/ {parseFloat(tx.balance_after).toFixed(2)}
                         </span>
+                        {isRejected && (
+                          <span className="text-[10px] font-bold text-red-400 text-right">
+                            No se modificó el saldo del jugador
+                          </span>
+                        )}
+                        {isPending && (
+                          <span className="text-[10px] font-bold text-amber-400 text-right">
+                            Aún no se ha acreditado
+                          </span>
+                        )}
 
                         {tx.receipt_path && (
                           <button
