@@ -65,9 +65,13 @@ const getPlayerWhatsAppUrl = (phone?: string | null) => {
     return fallback;
 };
 
-const getPlayerName = (user: any) => {
-    if (!user) return 'Jugador';
-    return user.full_name || user.name || `${user.nombres || ''} ${user.apellido_paterno || ''}`.trim() || 'Jugador';
+const getConfirmationPlayerName = (confirmation: Confirmacion) => {
+    const user = confirmation.user as any;
+    return confirmation.guest_name?.trim()
+        || user?.full_name
+        || user?.name
+        || `${user?.nombres || ''} ${user?.apellido_paterno || ''}`.trim()
+        || 'Jugador';
 };
 
 const formatMatchDateTime = (dateStr?: string, timeStr?: string) => {
@@ -145,7 +149,7 @@ const TeamsList = ({ convocatoriaId }: { convocatoriaId: number }) => {
                 lines.push(``);
                 lines.push(`🏆 *${Number(teamNum) === 0 ? 'SIN EQUIPO' : `EQUIPO ${teamNum}`}* (${players.length} jugadores):`);
                 players.sort((a, b) => a.match_role === 'portero' ? -1 : 1).forEach((p, i) => {
-                    const name = getPlayerName(p.user);
+                    const name = getConfirmationPlayerName(p);
                     const role = p.match_role === 'portero' ? ' 🧤 (Portero)' : '';
                     lines.push(`  ${i + 1}. ${name}${role}`);
                 });
@@ -158,7 +162,7 @@ const TeamsList = ({ convocatoriaId }: { convocatoriaId: number }) => {
             toast.success('¡Equipos copiados al portapapeles para WhatsApp!');
         } else {
             const sorted = [...confirmados].sort((a, b) => a.match_role === 'portero' ? -1 : 1);
-            const text = sorted.map((p, i) => `${i + 1}. ${getPlayerName(p.user)} ${p.match_role === 'portero' ? '🧤 (Portero)' : ''}`).join('\n');
+            const text = sorted.map((p, i) => `${i + 1}. ${getConfirmationPlayerName(p)} ${p.match_role === 'portero' ? '🧤 (Portero)' : ''}`).join('\n');
             navigator.clipboard.writeText(`⚽ Lista de Confirmados - ${c.title} (${confirmados.length}/${c.max_players}):\n\n${text}`);
             toast.success('Lista de confirmados copiada al portapapeles');
         }
@@ -188,7 +192,7 @@ const TeamsList = ({ convocatoriaId }: { convocatoriaId: number }) => {
             ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     {confirmados.sort((a, b) => a.match_role === 'portero' ? -1 : 1).map((p: Confirmacion) => {
-                        const name = getPlayerName(p.user);
+                        const name = getConfirmationPlayerName(p);
                         const isPortero = p.match_role === 'portero';
                         return (
                             <div key={p.id} className="flex items-center gap-3 p-3 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
@@ -359,7 +363,7 @@ const TeamsList = ({ convocatoriaId }: { convocatoriaId: number }) => {
 
                                 <div className="space-y-2">
                                     {players.sort((a, b) => a.match_role === 'portero' ? -1 : 1).map(p => {
-                                        const name = getPlayerName(p.user);
+                                        const name = getConfirmationPlayerName(p);
                                         const isPortero = p.match_role === 'portero';
 
                                         return (
